@@ -5933,16 +5933,19 @@ while True:
             <div class="w-full max-w-3xl bg-white rounded-3xl overflow-hidden
                         shadow-2xl border border-blue-200/20">
 
-                <!-- PEMUTAR VIDEO -->
-                <div class="bg-[#061326] flex justify-center">
+                <!-- PEMUTAR VIDEO RESPONSIVE -->
+                <div class="bg-[#061326] flex justify-center items-center w-full">
 
                     <video
+                        id="videoPembelajaran"
                         class="w-full aspect-video object-contain"
                         controls
-                        preload="metadata"
-                        playsinline>
+                        preload="none"
+                        playsinline
+                        webkit-playsinline
+                        controlsList="nodownload">
 
-                        <source src="images/VIDBLJR.mp4" type="video/mp4">
+                        <source src="/images/VIDBLJR.mp4" type="video/mp4">
 
                         Browser Anda tidak mendukung pemutar video.
 
@@ -5964,9 +5967,9 @@ while True:
                     </h3>
 
                     <p class="text-slate-500 leading-relaxed mt-4">
-                        Video ini menyajikan pembelajaran mengenai seluruh
-                        materi yang ada dalam E-Book pembelajaran, serta
-                        pengenalan kecerdasan artifisial (AI).
+                        Video ini menyajikan pembelajaran mengenai dasar-dasar
+                        koding, algoritma, logika pemrograman, bahasa Python,
+                        serta pengenalan kecerdasan artifisial (AI).
                         Simak video dengan baik untuk menambah pemahaman
                         mengenai perkembangan teknologi.
                     </p>
@@ -5988,7 +5991,7 @@ while True:
     </div>
 
 </section>
-   
+
     <!-- ========================================= -->
     <!-- FOOTER -->
     <!-- ========================================= -->
