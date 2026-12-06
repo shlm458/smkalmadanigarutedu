@@ -1,0 +1,516 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard Murid - SMK Al-Madani Garut</title>
+
+    <!-- TAILWIND CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        perhotelan: '#D0EFB5',
+                        mplb: '#EB7878',
+                        pplg: '#2F3E75'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        .card-dashboard {
+            transition: all 0.3s ease;
+        }
+
+        .card-dashboard:hover {
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100 min-h-screen">
+
+    <!-- ================================= -->
+    <!-- NAVBAR -->
+    <!-- ================================= -->
+
+    <nav class="bg-pplg text-white shadow-lg">
+
+        <div class="max-w-7xl mx-auto px-6 py-4 flex flex-wrap justify-between items-center gap-4">
+
+            <div class="flex items-center gap-3">
+
+                <div class="w-11 h-11 rounded-xl bg-perhotelan flex items-center justify-center text-pplg font-extrabold text-lg">
+                    AM
+                </div>
+
+                <div>
+                    <h1 class="font-bold text-lg">
+                        SMK AL-MADANI GARUT
+                    </h1>
+
+                    <p class="text-xs text-blue-200 tracking-widest">
+                        PORTAL MURID
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="flex items-center gap-3">
+
+                <span class="text-sm hidden sm:block">
+                    Panel Siswa
+                </span>
+
+                <button
+                    onclick="logout()"
+                    class="bg-mplb hover:opacity-90 text-white px-5 py-2 rounded-lg text-sm font-bold transition">
+                    Logout
+                </button>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <!-- ================================= -->
+    <!-- KONTEN UTAMA -->
+    <!-- ================================= -->
+
+    <main class="max-w-7xl mx-auto px-6 py-8">
+
+        <!-- HEADER -->
+
+        <div class="mb-8">
+
+            <p class="text-sm text-gray-500 mb-2">
+                Portal Murid / Dashboard
+            </p>
+
+            <h2 class="text-3xl font-extrabold text-pplg">
+                Dashboard Murid
+            </h2>
+
+            <p class="text-gray-500 mt-2">
+                Selamat datang! Silakan lakukan presensi dan ikuti kegiatan pembelajaran.
+            </p>
+
+        </div>
+
+
+        <!-- ================================= -->
+        <!-- PROFIL SISWA -->
+        <!-- ================================= -->
+
+        <section class="bg-white p-6 rounded-2xl shadow-sm border-l-8 border-pplg mb-8 card-dashboard">
+
+            <div class="flex flex-wrap justify-between items-center gap-4">
+
+                <div class="flex items-center gap-4">
+
+                    <div class="w-16 h-16 rounded-full bg-blue-100 flex items-center justify-center text-3xl">
+                        👨‍🎓
+                    </div>
+
+                    <div>
+
+                        <p class="text-sm text-gray-400 font-semibold">
+                            SELAMAT DATANG
+                        </p>
+
+                        <h2 id="studentName" class="text-2xl font-extrabold text-pplg">
+                            Nama Siswa
+                        </h2>
+
+                        <p id="studentDetail" class="text-sm text-gray-500 mt-1">
+                            Jurusan: - | Email: -
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <span class="bg-perhotelan text-green-900 px-4 py-2 rounded-full font-bold text-sm">
+                    ● Siswa Aktif
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================================= -->
+        <!-- RINGKASAN -->
+        <!-- ================================= -->
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
+
+            <!-- TOTAL KUIS -->
+
+            <div class="bg-white p-6 rounded-2xl shadow-sm border-l-4 border-green-400 card-dashboard">
+
+                <div class="flex justify-between items-center">
+
+                    <div>
+
+                        <p class="text-gray-500 text-sm font-semibold">
+                            Kuis Tersedia
+                        </p>
+
+                        <h3 id="totalKuis" class="text-3xl font-extrabold text-pplg mt-2">
+                            1
+                        </h3>
+
+                        <p class="text-xs text-gray-400 mt-1">
+                            Kuis pembelajaran online
+                        </p>
+
+                    </div>
+
+                    <div class="w-14 h-14 rounded-xl bg-green-100 flex items-center justify-center text-2xl">
+                        📝
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- STATUS AKUN -->
+
+            <div class="bg-white p-6 rounded-2xl shadow-sm border-l-4 border-blue-400 card-dashboard">
+
+                <div class="flex justify-between items-center">
+
+                    <div>
+
+                        <p class="text-gray-500 text-sm font-semibold">
+                            Status Akun
+                        </p>
+
+                        <h3 class="text-2xl font-extrabold text-green-600 mt-2">
+                            Aktif
+                        </h3>
+
+                        <p class="text-xs text-gray-400 mt-1">
+                            Terdaftar sebagai murid
+                        </p>
+
+                    </div>
+
+                    <div class="w-14 h-14 rounded-xl bg-blue-100 flex items-center justify-center text-2xl">
+                        🎓
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================================= -->
+        <!-- ABSENSI -->
+        <!-- ================================= -->
+
+        <section class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border-t-4 border-perhotelan mb-8 card-dashboard">
+
+            <div class="flex items-center gap-3 mb-6">
+
+                <div class="w-11 h-11 rounded-xl bg-green-100 flex items-center justify-center text-xl">
+                    📋
+                </div>
+
+                <div>
+
+                    <h3 class="text-xl font-bold text-pplg">
+                        Presensi / Absensi Harian
+                    </h3>
+
+                    <p class="text-sm text-gray-500">
+                        Pilih status kehadiran Anda.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="bg-gray-50 p-5 rounded-xl mb-5">
+
+                <p class="text-sm text-gray-600 mb-4">
+                    Silakan pilih salah satu status kehadiran:
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+
+                    <button
+                        onclick="submitAbsensi('Hadir')"
+                        class="bg-perhotelan hover:bg-green-300 text-green-900 font-bold px-6 py-3 rounded-xl transition">
+                        ✓ Hadir
+                    </button>
+
+                    <button
+                        onclick="submitAbsensi('Izin')"
+                        class="bg-yellow-200 hover:bg-yellow-300 text-yellow-900 font-bold px-6 py-3 rounded-xl transition">
+                        Izin
+                    </button>
+
+                    <button
+                        onclick="submitAbsensi('Sakit')"
+                        class="bg-mplb hover:opacity-90 text-white font-bold px-6 py-3 rounded-xl transition">
+                        Sakit
+                    </button>
+
+                </div>
+
+            </div>
+
+            <p id="absenMsg" class="text-sm font-bold text-green-700"></p>
+
+        </section>
+
+
+        <!-- ================================= -->
+        <!-- KUIS ONLINE QUIZIZZ -->
+        <!-- ================================= -->
+
+        <section class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border-t-4 border-mplb card-dashboard">
+
+            <div class="flex items-center gap-3 mb-6">
+
+                <div class="w-11 h-11 rounded-xl bg-red-100 flex items-center justify-center text-xl">
+                    📝
+                </div>
+
+                <div>
+
+                    <h3 class="text-xl font-bold text-pplg">
+                        Kuis Online
+                    </h3>
+
+                    <p class="text-sm text-gray-500">
+                        Kerjakan soal melalui platform Quizizz.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- KARTU KUIS -->
+
+            <div class="bg-gray-50 rounded-2xl p-6 md:p-10 text-center border border-gray-100">
+
+                <div class="w-20 h-20 mx-auto rounded-full bg-blue-100 flex items-center justify-center text-4xl mb-5">
+                    🎯
+                </div>
+
+                <h4 class="text-2xl font-extrabold text-pplg mb-3">
+                    Siap Mengikuti Kuis?
+                </h4>
+
+                <p class="text-gray-500 text-sm max-w-xl mx-auto leading-relaxed mb-6">
+                    Yuk, uji pemahamanmu melalui kuis pembelajaran
+                    SMK Al-Madani Garut. Kerjakan setiap soal dengan
+                    teliti dan raih nilai terbaik!
+                </p>
+
+
+                <!-- INFORMASI KUIS -->
+
+                <div class="bg-white rounded-xl p-4 max-w-md mx-auto mb-6 text-left">
+
+                    <div class="flex items-center gap-3 mb-3">
+
+                        <span class="text-xl">📚</span>
+
+                        <div>
+                            <p class="text-xs text-gray-400">
+                                PLATFORM
+                            </p>
+
+                            <p class="font-bold text-pplg">
+                                Quizizz / Wayground
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="flex items-center gap-3">
+
+                        <span class="text-xl">🔢</span>
+
+                        <div>
+                            <p class="text-xs text-gray-400">
+                                KODE KUIS
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- TOMBOL MULAI KUIS -->
+
+                <a
+                    href="https://wayground.com/join?gc=032586"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center justify-center gap-3 bg-pplg hover:bg-blue-900 text-white font-bold px-8 py-4 rounded-xl transition shadow-lg hover:shadow-xl">
+
+                    <span class="text-xl">🚀</span>
+
+                    <span>
+                        MULAI KUIS SEKARANG
+                    </span>
+
+                </a>
+
+
+                <p class="text-xs text-gray-400 mt-5">
+                    Klik tombol di atas untuk membuka halaman kuis.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================================= -->
+        <!-- FOOTER -->
+        <!-- ================================= -->
+
+        <footer class="text-center text-sm text-gray-400 py-8">
+
+            © 2026 SMK Al-Madani Garut.
+            Portal Pembelajaran Murid.
+
+        </footer>
+
+    </main>
+
+
+    <!-- ================================= -->
+    <!-- JAVASCRIPT -->
+    <!-- ================================= -->
+
+    <script src="db.js"></script>
+
+    <script>
+
+        // ==================================
+        // CEK AKSES MURID
+        // ==================================
+
+        const currentUser = checkAccess('murid');
+
+
+        // ==================================
+        // TAMPILKAN PROFIL SISWA
+        // ==================================
+
+        if (currentUser) {
+
+            document.getElementById('studentName').innerText =
+                currentUser.name;
+
+            document.getElementById('studentDetail').innerText =
+                `Jurusan: ${currentUser.jurusan} | Email: ${currentUser.email}`;
+
+            // TOTAL KUIS QUIZIZZ
+            document.getElementById('totalKuis').innerText = '1';
+
+        }
+
+
+        // ==================================
+        // FUNGSI ABSENSI
+        // ==================================
+
+        function submitAbsensi(status) {
+
+            if (!currentUser) {
+
+                alert("Silakan login terlebih dahulu!");
+
+                return;
+
+            }
+
+            const listAbsen = getDatabase('DB_ABSENSI');
+
+
+            // CEK ABSENSI HARI INI
+
+            const today = new Date().toLocaleDateString('id-ID');
+
+            const alreadyAbsent = listAbsen.some(a => {
+
+                return a.email === currentUser.email &&
+                    a.tanggal === today;
+
+            });
+
+
+            if (alreadyAbsent) {
+
+                alert("Anda sudah mengisi absensi hari ini!");
+
+                return;
+
+            }
+
+
+            // SIMPAN ABSENSI
+
+            const newAbsen = {
+
+                nama: currentUser.name,
+
+                email: currentUser.email,
+
+                jurusan: currentUser.jurusan,
+
+                status: status,
+
+                tanggal: today,
+
+                waktu: new Date().toLocaleString('id-ID')
+
+            };
+
+
+            listAbsen.push(newAbsen);
+
+
+            if (saveDatabase('DB_ABSENSI', listAbsen)) {
+
+                document.getElementById('absenMsg').innerText =
+                    `✓ Berhasil! Anda mengisi presensi: ${status}`;
+
+                alert("Presensi berhasil disimpan!");
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>

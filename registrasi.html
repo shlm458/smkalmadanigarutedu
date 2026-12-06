@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0B1F3A">
+    <title>Registrasi Murid | SMK Al-Madani Garut</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-[#071629] via-[#0B1F3A] to-[#123D70]">
+    <header class="bg-[#0B1F3A]/90 border-b border-blue-400/20">
+        <div class="max-w-7xl mx-auto px-5 py-4 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-3">
+                <div class="w-11 h-11 bg-cyan-400 rounded-xl flex items-center justify-center text-[#0B1F3A] font-extrabold text-lg">AM</div>
+                <div>
+                    <h1 class="text-white font-extrabold text-sm md:text-base">SMK AL-MADANI GARUT</h1>
+                    <p class="text-cyan-300 text-[10px] tracking-[0.2em]">VOCATIONAL SCHOOL</p>
+                </div>
+            </a>
+            <a href="login.html" class="text-blue-100 hover:text-cyan-300 text-sm font-semibold">← Kembali ke Login</a>
+        </div>
+    </header>
+
+    <main class="min-h-[calc(100vh-80px)] flex items-center justify-center px-4 py-12">
+        <div class="w-full max-w-md">
+            <div class="bg-white rounded-3xl shadow-2xl overflow-hidden">
+                <div class="bg-gradient-to-br from-[#0B1F3A] via-[#123D70] to-blue-700 px-7 pt-9 pb-8 text-white">
+                    <div class="w-16 h-16 rounded-2xl bg-cyan-400/20 flex items-center justify-center mb-5 text-3xl">📝</div>
+                    <p class="text-cyan-300 text-xs font-bold tracking-widest mb-2">SMK AL-MADANI GARUT</p>
+                    <h2 class="text-3xl font-extrabold">Registrasi Murid</h2>
+                    <p class="text-blue-100 text-sm mt-2">Buat akun baru untuk mengakses portal sekolah.</p>
+                </div>
+
+                <div class="p-7">
+                    <div class="bg-blue-50 border border-blue-100 rounded-xl p-3 mb-6">
+                        <p class="text-xs text-blue-800">
+                            <b>Informasi:</b> Registrasi mandiri hanya untuk Murid.
+                            Akun Guru dan TU hanya dapat dibuat oleh administrator.
+                        </p>
+                    </div>
+
+                    <form id="registerForm" class="space-y-4">
+                        <div>
+                            <label for="inputName" class="block text-xs font-bold text-slate-700 mb-2">Nama Lengkap</label>
+                            <input type="text" id="inputName" required autocomplete="name"
+                                placeholder="Masukkan nama lengkap"
+                                class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-sm outline-none focus:border-blue-500">
+                        </div>
+
+                        <div>
+                            <label for="inputEmail" class="block text-xs font-bold text-slate-700 mb-2">Alamat Email</label>
+                            <input type="email" id="inputEmail" required autocomplete="email"
+                                placeholder="user@almadani.sch.id"
+                                class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-sm outline-none focus:border-blue-500">
+                        </div>
+
+                        <div>
+                            <label for="inputPassword" class="block text-xs font-bold text-slate-700 mb-2">Password</label>
+                            <div class="relative">
+                                <input type="password" id="inputPassword" required minlength="4" autocomplete="new-password"
+                                    placeholder="Minimal 4 karakter"
+                                    class="w-full px-4 py-3 pr-16 rounded-xl border border-slate-200 bg-slate-50 text-sm outline-none focus:border-blue-500">
+                                <button type="button" onclick="togglePassword()" id="togglePasswordButton"
+                                    class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-bold text-blue-600">Lihat</button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="inputJurusan" class="block text-xs font-bold text-slate-700 mb-2">Jurusan</label>
+                            <select id="inputJurusan" required
+                                class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-sm outline-none focus:border-blue-500">
+                                <option value="PPLG">PPLG</option>
+                                <option value="MPLB">MPLB</option>
+                                <option value="Perhotelan">Perhotelan</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" id="submitButton"
+                            class="w-full bg-gradient-to-r from-blue-700 to-blue-600 hover:from-blue-800 hover:to-blue-700 text-white py-3.5 rounded-xl font-bold text-sm shadow-lg transition">
+                            Daftar Akun →
+                        </button>
+                    </form>
+
+                    <div class="mt-5 text-center">
+                        <p class="text-xs text-slate-500">Sudah punya akun?
+                            <a href="login.html" class="font-bold text-blue-700 hover:text-blue-900">Login di sini</a>
+                        </p>
+                    </div>
+
+                    <div class="mt-6 pt-5 border-t border-slate-100 text-center">
+                        <p class="text-xs text-slate-500">Portal Resmi <b class="text-blue-700">SMK Al-Madani Garut</b></p>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-6">
+                <p class="text-xs text-blue-200/70">© <span id="currentYear"></span> SMK Al-Madani Garut. All Rights Reserved.</p>
+            </div>
+        </div>
+    </main>
+
+    <script src="./db.js"></script>
+    <script>
+        document.getElementById("currentYear").textContent = new Date().getFullYear();
+
+        function togglePassword() {
+            const password = document.getElementById("inputPassword");
+            const button = document.getElementById("togglePasswordButton");
+            const showing = password.type === "password";
+            password.type = showing ? "text" : "password";
+            button.textContent = showing ? "Sembunyikan" : "Lihat";
+        }
+
+        document.getElementById("registerForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const button = document.getElementById("submitButton");
+            const name = document.getElementById("inputName").value.trim();
+            const email = document.getElementById("inputEmail").value.trim();
+            const password = document.getElementById("inputPassword").value;
+            const jurusan = document.getElementById("inputJurusan").value;
+
+            button.disabled = true;
+            button.textContent = "Mendaftarkan...";
+
+            const result = registerStudent(name, email, password, jurusan);
+
+            if (result === false) {
+                button.disabled = false;
+                button.textContent = "Daftar Akun →";
+            }
+        });
+    </script>
+</body>
+</html>

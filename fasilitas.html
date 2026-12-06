@@ -1,0 +1,881 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Fasilitas Sekolah | SMK Al-Madani Garut</title>
+
+    <!-- TAILWIND CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- KONFIGURASI WARNA TAILWIND -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        perhotelan: '#D0EFB5',
+                        mplb: '#EB7878',
+                        pplg: '#2F3E75'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- GOOGLE FONT -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .hero-pattern {
+            background-image:
+                radial-gradient(circle at 10% 20%, rgba(255,255,255,0.08) 0, transparent 25%),
+                radial-gradient(circle at 90% 80%, rgba(255,255,255,0.08) 0, transparent 25%);
+        }
+
+        .facility-card {
+            transition: all 0.35s ease;
+        }
+
+        .facility-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 20px 35px rgba(47, 62, 117, 0.12);
+        }
+
+        .facility-image {
+            transition: transform 0.6s ease;
+        }
+
+        .facility-card:hover .facility-image {
+            transform: scale(1.07);
+        }
+
+        #modalFoto {
+            backdrop-filter: blur(8px);
+        }
+
+        #gambarBesar {
+            animation: zoomIn 0.3s ease;
+        }
+
+        @keyframes zoomIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 text-gray-800">
+
+ 
+<!-- NAVBAR -->
+<header class="sticky top-0 z-50 bg-[#0B1F3A] text-white shadow-xl border-b border-blue-400/20">
+
+    <div class="max-w-7xl mx-auto px-5">
+
+        <div class="flex justify-between items-center h-20">
+
+            <!-- IDENTITAS SEKOLAH -->
+            <a href="index.html" class="flex items-center gap-3">
+
+                <div class="w-12 h-12 rounded-xl bg-cyan-400 flex items-center justify-center text-[#0B1F3A] font-black text-xl shadow-lg">
+                    AM
+                </div>
+
+                <div>
+                    <h1 class="font-extrabold text-base md:text-lg tracking-wide">
+                        SMK AL-MADANI GARUT
+                    </h1>
+
+                    <p class="text-[10px] md:text-xs text-cyan-300 tracking-[0.2em]">
+                        VOCATIONAL SCHOOL
+                    </p>
+                </div>
+
+            </a>
+
+            <!-- NAVBAR DESKTOP -->
+            <nav class="hidden lg:flex items-center gap-1 text-sm font-semibold">
+
+                <a href="index.html" class="px-4 py-3 rounded-xl bg-blue-600 text-white">
+                    Beranda
+                </a>
+
+                <a href="sejarah.html" class="px-4 py-3 rounded-xl text-blue-100 hover:bg-blue-700 transition">
+                    Sejarah
+                </a>
+
+                <a href="denah.html" class="px-4 py-3 rounded-xl text-blue-100 hover:bg-blue-700 transition">
+                    Denah
+                </a>
+
+                <a href="fasilitas.html" class="px-4 py-3 rounded-xl text-blue-100 hover:bg-blue-700 transition">
+                    Fasilitas
+                </a>
+
+                <a href="modul.html" class="px-4 py-3 rounded-xl text-blue-100 hover:bg-blue-700 transition">
+                    Modul
+                </a>
+
+                <a href="pembuat.html" class="px-4 py-3 rounded-xl text-blue-100 hover:bg-blue-700 transition">
+                    Pembuat
+                </a>
+
+                <a href="login.html" class="ml-2 px-5 py-3 rounded-xl bg-cyan-400 text-[#0B1F3A] hover:bg-white transition font-bold">
+                    Login
+                </a>
+
+            </nav>
+
+            <!-- TOMBOL MOBILE -->
+            <button
+                onclick="document.getElementById('mobileMenu').classList.toggle('hidden')"
+                class="lg:hidden bg-blue-700 hover:bg-blue-600 p-3 rounded-xl"
+                aria-label="Buka menu">
+
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     class="w-6 h-6"
+                     fill="none"
+                     viewBox="0 0 24 24"
+                     stroke="currentColor">
+
+                    <path stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M4 6h16M4 12h16M4 18h16"/>
+
+                </svg>
+
+            </button>
+
+        </div>
+
+        <!-- MENU MOBILE -->
+        <div id="mobileMenu" class="hidden lg:hidden pb-5 space-y-2">
+
+            <a href="index.html" class="block px-4 py-3 rounded-xl bg-blue-600">
+                Beranda
+            </a>
+
+            <a href="sejarah.html" class="block px-4 py-3 rounded-xl hover:bg-blue-700">
+                Sejarah
+            </a>
+
+            <a href="denah.html" class="block px-4 py-3 rounded-xl hover:bg-blue-700">
+                Denah
+            </a>
+
+            <a href="fasilitas.html" class="block px-4 py-3 rounded-xl hover:bg-blue-700">
+                Fasilitas
+            </a>
+
+            <a href="modul.html" class="block px-4 py-3 rounded-xl hover:bg-blue-700">
+                Modul Pembelajaran
+            </a>
+
+            <a href="pembuat.html" class="block px-4 py-3 rounded-xl hover:bg-blue-700">
+                Pembuat
+            </a>
+
+            <a href="login.html" class="block px-4 py-3 rounded-xl bg-cyan-400 text-[#0B1F3A] font-bold">
+                Login
+            </a>
+
+        </div>
+
+    </div>
+</header>
+
+
+
+    <!-- HEADER FASILITAS -->
+    <header class="bg-pplg text-white py-20 px-6 relative overflow-hidden hero-pattern">
+
+        <!-- DEKORASI -->
+        <div class="absolute inset-0 pointer-events-none">
+
+            <div class="absolute -top-20 -right-20 w-72 h-72 rounded-full border border-white/10"></div>
+
+            <div class="absolute -top-10 -right-10 w-52 h-52 rounded-full border border-white/10"></div>
+
+            <div class="absolute -bottom-28 -left-20 w-80 h-80 rounded-full bg-white/5"></div>
+
+        </div>
+
+        <div class="max-w-6xl mx-auto text-center relative z-10">
+
+            <span class="inline-block px-5 py-2 mb-5 rounded-full bg-white/10 border border-white/20 text-xs md:text-sm tracking-widest font-semibold">
+                SARANA DAN PRASARANA
+            </span>
+
+            <h2 class="text-3xl md:text-5xl font-extrabold mb-5">
+                Fasilitas Sekolah
+                <span class="block text-perhotelan mt-2">
+                    SMK Al-Madani Garut
+                </span>
+            </h2>
+
+            <p class="text-blue-100 max-w-2xl mx-auto leading-relaxed text-sm md:text-base">
+                SMK Al-Madani Garut menyediakan berbagai fasilitas penunjang
+                pembelajaran, praktik kejuruan, kegiatan keagamaan, serta
+                pengembangan minat dan bakat peserta didik.
+            </p>
+
+            <div class="w-20 h-1 bg-perhotelan mx-auto mt-8 rounded-full"></div>
+
+            <a href="#daftarFasilitas"
+                class="inline-flex items-center gap-2 mt-8 bg-perhotelan text-pplg px-7 py-3 rounded-lg font-bold text-sm hover:bg-white transition">
+                <i class="fas fa-arrow-down"></i>
+                Jelajahi Fasilitas
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- PENGANTAR -->
+    <section class="max-w-6xl mx-auto px-6 pt-14 pb-8">
+
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-5">
+
+            <div>
+
+                <p class="text-yellow-600 font-semibold text-xs uppercase tracking-widest mb-3">
+                    Lingkungan Belajar
+                </p>
+
+                <h3 class="text-2xl md:text-3xl font-extrabold text-slate-800">
+                    Kenali Fasilitas Kami
+                </h3>
+
+                <p class="text-gray-500 mt-3 max-w-2xl text-sm leading-relaxed">
+                    Berbagai ruang dan sarana yang mendukung kenyamanan,
+                    kreativitas, serta pengalaman belajar siswa.
+                </p>
+
+            </div>
+
+            <div class="flex items-center gap-3 bg-white border border-gray-100 shadow-sm rounded-xl px-5 py-4">
+
+                <div class="w-11 h-11 rounded-xl bg-blue-50 text-pplg flex items-center justify-center text-xl">
+                    <i class="fas fa-building"></i>
+                </div>
+
+                <div>
+                    <h4 class="text-2xl font-extrabold text-pplg">
+                        15+
+                    </h4>
+
+                    <p class="text-gray-400 text-xs">
+                        Fasilitas Sekolah
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- DAFTAR FASILITAS -->
+    <section id="daftarFasilitas" class="max-w-6xl mx-auto px-6 pb-20 scroll-mt-24">
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+
+
+            <!-- 1. RUANG KELAS -->
+            <div class="facility-card group bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100">
+
+                <div class="relative overflow-hidden">
+                    <img src="images/kelas.jpeg"
+                        alt="Ruang Kelas"
+                        onclick="bukaFoto(this)"
+                        class="facility-image w-full h-56 object-cover cursor-pointer">
+
+                    <span class="absolute top-4 left-4 bg-pplg text-white text-xs px-3 py-1.5 rounded-full">
+                        Pembelajaran
+                    </span>
+                </div>
+
+                <div class="p-5">
+                    <h3 class="font-bold text-lg text-slate-800 mb-2">
+                        Ruang Kelas
+                    </h3>
+
+                    <p class="text-gray-500 text-sm leading-relaxed">
+                        Ruang belajar yang dilengkapi proyektor untuk mendukung kegiatan pembelajaran.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- 2. PERPUSTAKAAN -->
+            <div class="facility-card group bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100">
+
+                <div class="relative overflow-hidden">
+                    <img src="images/perpus.jpeg"
+                        alt="Perpustakaan"
+                        onclick="bukaFoto(this)"
+                        class="facility-image w-full h-56 object-cover cursor-pointer">
+
+                    <span class="absolute top-4 left-4 bg-pplg text-white text-xs px-3 py-1.5 rounded-full">
+                        Literasi
+                    </span>
+                </div>
+
+                <div class="p-5">
+                    <h3 class="font-bold text-lg text-slate-800 mb-2">
+                        Perpustakaan
+                    </h3>
+
+                    <p class="text-gray-500 text-sm leading-relaxed">
+                        Ruang baca untuk mendukung budaya literasi dan menambah wawasan siswa.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- 3. LAB KOMPUTER -->
+            <div class="facility-card group bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100">
+
+                <div class="relative overflow-hidden">
+                    <img src="images/labRpl.jpeg"
+                        alt="Laboratorium Komputer"
+                        onclick="bukaFoto(this)"
+                        class="facility-image w-full h-56 object-cover cursor-pointer">
+
+                    <span class="absolute top-4 left-4 bg-pplg text-white text-xs px-3 py-1.5 rounded-full">
+                        Teknologi
+                    </span>
+                </div>
+
+                <div class="p-5">
+                    <h3 class="font-bold text-lg text-slate-800 mb-2">
+                        Laboratorium Komputer
+                    </h3>
+
+                    <p class="text-gray-500 text-sm leading-relaxed">
+                        Laboratorium komputer yang dilengkapi fasilitas internet untuk kegiatan praktik.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- 4. WORKSHOP PERHOTELAN -->
+            <div class="facility-card group bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100">
+
+                <div class="relative overflow-hidden">
+                    <img src="images/labPh.jpeg"
+                        alt="Workshop Perhotelan"
+                        onclick="bukaFoto(this)"
+                        class="facility-image w-full h-56 object-cover cursor-pointer">
+
+                    <span class="absolute top-4 left-4 bg-green-700 text-white text-xs px-3 py-1.5 rounded-full">
+                        Praktik Kejuruan
+                    </span>
+                </div>
+
+                <div class="p-5">
+                    <h3 class="font-bold text-lg text-slate-800 mb-2">
+                        Workshop Perhotelan
+                    </h3>
+
+                    <p class="text-gray-500 text-sm leading-relaxed">
+                        Sarana praktik perhotelan dan dapur untuk menunjang keterampilan siswa.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- 5. RUANG PRAKTIK MPLB -->
+            <div class="facility-card group bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100">
+
+                <div class="relative overflow-hidden">
+                    <img src="images/labMplb.jpeg"
+                        alt="Ruang Praktik MPLB"
+                        onclick="bukaFoto(this)"
+                        class="facility-image w-full h-56 object-cover cursor-pointer">
+
+                    <span class="absolute top-4 left-4 bg-mplb text-white text-xs px-3 py-1.5 rounded-full">
+                        Praktik Kejuruan
+                    </span>
+                </div>
+
+                <div class="p-5">
+                    <h3 class="font-bold text-lg text-slate-800 mb-2">
+                        Ruang Praktik MPLB
+                    </h3>
+
+                    <p class="text-gray-500 text-sm leading-relaxed">
+                        Ruang praktik untuk mengembangkan keterampilan manajemen dan administrasi perkantoran.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- 6. LAPANGAN 1 -->
+            <div class="facility-card group bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100">
+
+                <div class="relative overflow-hidden">
+                    <img src="images/lap1.jpeg"
+                        alt="Lapangan 1"
+                        onclick="bukaFoto(this)"
+                        class="facility-image w-full h-56 object-cover cursor-pointer">
+
+                    <span class="absolute top-4 left-4 bg-emerald-600 text-white text-xs px-3 py-1.5 rounded-full">
+                        Area Sekolah
+                    </span>
+                </div>
+
+                <div class="p-5">
+                    <h3 class="font-bold text-lg text-slate-800 mb-2">
+                        Lapangan 1
+                    </h3>
+
+                    <p class="text-gray-500 text-sm leading-relaxed">
+                        Area lapangan yang digunakan untuk pelaksanaan upacara sekolah.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- 7. LAPANGAN 2 -->
+            <div class="facility-card group bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100">
+
+                <div class="relative overflow-hidden">
+                    <img src="images/lap2.jpeg"
+                        alt="Lapangan 2"
+                        onclick="bukaFoto(this)"
+                        class="facility-image w-full h-56 object-cover cursor-pointer">
+
+                    <span class="absolute top-4 left-4 bg-emerald-600 text-white text-xs px-3 py-1.5 rounded-full">
+                        Area Sekolah
+                    </span>
+                </div>
+
+                <div class="p-5">
+                    <h3 class="font-bold text-lg text-slate-800 mb-2">
+                        Lapangan 2
+                    </h3>
+
+                    <p class="text-gray-500 text-sm leading-relaxed">
+                        Area yang dimanfaatkan untuk kegiatan olahraga dan parkir.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- 8. LAPANGAN 3 -->
+            <div class="facility-card group bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100">
+
+                <div class="relative overflow-hidden">
+                    <img src="images/lap3.jpeg"
+                        alt="Lapangan 3"
+                        onclick="bukaFoto(this)"
+                        class="facility-image w-full h-56 object-cover cursor-pointer">
+
+                    <span class="absolute top-4 left-4 bg-emerald-600 text-white text-xs px-3 py-1.5 rounded-full">
+                        Area Sekolah
+                    </span>
+                </div>
+
+                <div class="p-5">
+                    <h3 class="font-bold text-lg text-slate-800 mb-2">
+                        Lapangan 3
+                    </h3>
+
+                    <p class="text-gray-500 text-sm leading-relaxed">
+                        Area tambahan yang dimanfaatkan untuk olahraga dan parkir.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- 9. KOLAM RENANG -->
+            <div class="facility-card group bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100">
+
+                <div class="relative overflow-hidden">
+                    <img src="images/kolamRenang.jpeg"
+                        alt="Kolam Renang"
+                        onclick="bukaFoto(this)"
+                        class="facility-image w-full h-56 object-cover cursor-pointer">
+
+                    <span class="absolute top-4 left-4 bg-sky-600 text-white text-xs px-3 py-1.5 rounded-full">
+                        Olahraga
+                    </span>
+                </div>
+
+                <div class="p-5">
+                    <h3 class="font-bold text-lg text-slate-800 mb-2">
+                        Kolam Renang
+                    </h3>
+
+                    <p class="text-gray-500 text-sm leading-relaxed">
+                        Fasilitas kolam renang untuk mendukung kegiatan olahraga siswa.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- 10. KANTIN -->
+            <div class="facility-card group bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100">
+
+                <div class="relative overflow-hidden">
+                    <img src="images/kantin.jpeg"
+                        alt="Kantin"
+                        onclick="bukaFoto(this)"
+                        class="facility-image w-full h-56 object-cover cursor-pointer">
+
+                    <span class="absolute top-4 left-4 bg-orange-500 text-white text-xs px-3 py-1.5 rounded-full">
+                        Layanan Siswa
+                    </span>
+                </div>
+
+                <div class="p-5">
+                    <h3 class="font-bold text-lg text-slate-800 mb-2">
+                        Kantin
+                    </h3>
+
+                    <p class="text-gray-500 text-sm leading-relaxed">
+                        Tempat bagi siswa untuk membeli makanan dan minuman.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- 11. MASJID -->
+            <div class="facility-card group bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100">
+
+                <div class="relative overflow-hidden">
+                    <img src="images/mesjid.jpeg"
+                        alt="Masjid"
+                        onclick="bukaFoto(this)"
+                        class="facility-image w-full h-56 object-cover cursor-pointer">
+
+                    <span class="absolute top-4 left-4 bg-emerald-700 text-white text-xs px-3 py-1.5 rounded-full">
+                        Keagamaan
+                    </span>
+                </div>
+
+                <div class="p-5">
+                    <h3 class="font-bold text-lg text-slate-800 mb-2">
+                        Masjid
+                    </h3>
+
+                    <p class="text-gray-500 text-sm leading-relaxed">
+                        Tempat ibadah dan kegiatan keagamaan warga sekolah.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- 12. RUANG GURU -->
+            <div class="facility-card group bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100">
+
+                <div class="relative overflow-hidden">
+                    <img src="images/ruangGuru.jpeg"
+                        alt="Ruang Guru"
+                        onclick="bukaFoto(this)"
+                        class="facility-image w-full h-56 object-cover cursor-pointer">
+
+                    <span class="absolute top-4 left-4 bg-pplg text-white text-xs px-3 py-1.5 rounded-full">
+                        Tenaga Pendidik
+                    </span>
+                </div>
+
+                <div class="p-5">
+                    <h3 class="font-bold text-lg text-slate-800 mb-2">
+                        Ruang Guru
+                    </h3>
+
+                    <p class="text-gray-500 text-sm leading-relaxed">
+                        Ruangan bagi guru untuk beristirahat dan melaksanakan aktivitas pendukung pembelajaran.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- 13. RUANG MEETING -->
+            <div class="facility-card group bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100">
+
+                <div class="relative overflow-hidden">
+                    <img src="images/ruangRapat.jpeg"
+                        alt="Ruang Meeting"
+                        onclick="bukaFoto(this)"
+                        class="facility-image w-full h-56 object-cover cursor-pointer">
+
+                    <span class="absolute top-4 left-4 bg-pplg text-white text-xs px-3 py-1.5 rounded-full">
+                        Pertemuan
+                    </span>
+                </div>
+
+                <div class="p-5">
+                    <h3 class="font-bold text-lg text-slate-800 mb-2">
+                        Ruang Meeting
+                    </h3>
+
+                    <p class="text-gray-500 text-sm leading-relaxed">
+                        Ruangan untuk melaksanakan rapat dan pertemuan para guru maupun pihak sekolah.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- 14. RUANG TU -->
+            <div class="facility-card group bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100">
+
+                <div class="relative overflow-hidden">
+                    <img src="images/tu.jpeg"
+                        alt="Ruang Tata Usaha"
+                        onclick="bukaFoto(this)"
+                        class="facility-image w-full h-56 object-cover cursor-pointer">
+
+                    <span class="absolute top-4 left-4 bg-pplg text-white text-xs px-3 py-1.5 rounded-full">
+                        Administrasi
+                    </span>
+                </div>
+
+                <div class="p-5">
+                    <h3 class="font-bold text-lg text-slate-800 mb-2">
+                        Ruang Tata Usaha
+                    </h3>
+
+                    <p class="text-gray-500 text-sm leading-relaxed">
+                        Ruangan pelayanan administrasi sekolah, termasuk pembayaran SPP dan keperluan lainnya.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- 15. PENYIMPANAN ALAT MUSIK -->
+            <div class="facility-card group bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100">
+
+                <div class="relative overflow-hidden">
+                    <img src="images/Alatmusik.jpeg"
+                        alt="Tempat Penyimpanan Alat Musik"
+                        onclick="bukaFoto(this)"
+                        class="facility-image w-full h-56 object-cover cursor-pointer">
+
+                    <span class="absolute top-4 left-4 bg-purple-600 text-white text-xs px-3 py-1.5 rounded-full">
+                        Kesenian
+                    </span>
+                </div>
+
+                <div class="p-5">
+                    <h3 class="font-bold text-lg text-slate-800 mb-2">
+                        Penyimpanan Alat Musik
+                    </h3>
+
+                    <p class="text-gray-500 text-sm leading-relaxed">
+                        Tempat penyimpanan berbagai alat musik untuk mendukung kegiatan seni dan kreativitas siswa.
+                    </p>
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- PENUTUP -->
+    <section class="bg-white border-t border-gray-100 py-16 px-6">
+
+        <div class="max-w-4xl mx-auto text-center">
+
+            <div class="w-16 h-16 bg-yellow-50 text-yellow-600 rounded-2xl flex items-center justify-center mx-auto mb-5 text-2xl">
+                <i class="fas fa-star"></i>
+            </div>
+
+            <h3 class="text-2xl md:text-3xl font-extrabold text-slate-800 mb-4">
+                Mendukung Pembelajaran yang Berkualitas
+            </h3>
+
+            <p class="text-gray-500 leading-relaxed text-sm md:text-base">
+                Setiap fasilitas menjadi bagian dari upaya sekolah dalam
+                menciptakan lingkungan belajar yang nyaman, produktif,
+                dan mendukung pengembangan potensi peserta didik.
+            </p>
+
+            <div class="w-16 h-1 bg-perhotelan rounded-full mx-auto mt-7"></div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- MODAL FOTO -->
+<div id="modalFoto"
+    class="fixed inset-0 bg-black/90 hidden items-center justify-center z-50 p-4"
+    onclick="tutupFoto()">
+
+    <!-- TOMBOL TUTUP -->
+    <button type="button"
+        onclick="tutupFoto()"
+        aria-label="Tutup gambar"
+        class="absolute top-5 right-6 text-white text-4xl font-bold hover:text-red-400 transition z-10">
+        &times;
+    </button>
+
+    <!-- GAMBAR BESAR -->
+    <div class="max-w-5xl w-full flex flex-col items-center"
+        onclick="event.stopPropagation()">
+
+        <img id="gambarBesar"
+            src=""
+            alt="Foto Fasilitas"
+            class="max-w-full max-h-[80vh] object-contain rounded-xl shadow-2xl">
+
+        <p id="judulFoto"
+            class="text-white text-center text-sm md:text-lg mt-5 font-semibold">
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- FOOTER -->
+<footer class="bg-gray-950 text-white py-9 px-6">
+
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+
+        <div class="text-center md:text-left">
+
+            <h3 class="font-bold tracking-wide">
+                SMK AL-MADANI GARUT
+            </h3>
+
+            <p class="text-gray-400 text-xs mt-2">
+                Pendidikan • Karakter • Masa Depan
+            </p>
+
+        </div>
+
+        <p class="text-gray-500 text-xs text-center">
+            © <span id="tahun"></span> SMK Al-Madani Garut.
+            Seluruh hak cipta dilindungi.
+        </p>
+
+        <a href="index.html"
+            class="text-perhotelan text-sm font-semibold hover:text-white transition">
+            <i class="fas fa-arrow-left mr-2"></i>
+            Kembali ke Beranda
+        </a>
+
+    </div>
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+<script>
+
+    // MEMBUKA FOTO
+    function bukaFoto(gambar) {
+
+        const modal = document.getElementById('modalFoto');
+        const gambarBesar = document.getElementById('gambarBesar');
+        const judul = document.getElementById('judulFoto');
+
+        gambarBesar.src = gambar.src;
+        gambarBesar.alt = gambar.alt;
+
+        judul.textContent = gambar.alt;
+
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+
+        document.body.style.overflow = 'hidden';
+    }
+
+
+    // MENUTUP FOTO
+    function tutupFoto() {
+
+        const modal = document.getElementById('modalFoto');
+
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+
+        document.body.style.overflow = '';
+
+    }
+
+
+    // TUTUP DENGAN TOMBOL ESCAPE
+    document.addEventListener('keydown', function(event) {
+
+        if (event.key === 'Escape') {
+            tutupFoto();
+        }
+
+    });
+
+
+    // TAHUN OTOMATIS
+    document.getElementById('tahun').textContent = new Date().getFullYear();
+
+
+    // FALLBACK JIKA GAMBAR TIDAK DITEMUKAN
+    document.querySelectorAll('.facility-image').forEach(function(gambar) {
+
+        gambar.addEventListener('error', function() {
+
+            this.alt = 'Gambar tidak ditemukan';
+
+            this.style.backgroundColor = '#e5e7eb';
+
+        });
+
+    });
+
+</script>
+
+</body>
+</html>

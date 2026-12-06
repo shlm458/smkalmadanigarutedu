@@ -1,0 +1,528 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard Guru - SMK Al-Madani Garut</title>
+
+    <!-- TAILWIND CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        perhotelan: '#D0EFB5',
+                        mplb: '#EB7878',
+                        pplg: '#2F3E75'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        .card-dashboard {
+            transition: all 0.3s ease;
+        }
+
+        .card-dashboard:hover {
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100 min-h-screen">
+
+    <!-- ================================= -->
+    <!-- NAVBAR -->
+    <!-- ================================= -->
+
+    <nav class="bg-pplg text-white shadow-lg">
+
+        <div class="max-w-7xl mx-auto px-6 py-4 flex flex-wrap justify-between items-center gap-4">
+
+            <div class="flex items-center gap-3">
+
+                <div class="w-11 h-11 rounded-xl bg-perhotelan flex items-center justify-center text-pplg font-extrabold text-lg">
+                    AM
+                </div>
+
+                <div>
+                    <h1 class="font-bold text-lg">
+                        SMK AL-MADANI GARUT
+                    </h1>
+
+                    <p class="text-xs text-blue-200 tracking-widest">
+                        PORTAL GURU
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="flex items-center gap-3">
+
+                <span class="text-sm hidden sm:block">
+                    Panel Guru
+                </span>
+
+                <button
+                    onclick="logout()"
+                    class="bg-mplb hover:opacity-90 text-white px-5 py-2 rounded-lg font-bold text-sm transition">
+                    Logout
+                </button>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <!-- ================================= -->
+    <!-- KONTEN DASHBOARD -->
+    <!-- ================================= -->
+
+    <main class="max-w-7xl mx-auto px-6 py-8">
+
+        <!-- HEADER DASHBOARD -->
+
+        <div class="mb-8">
+
+            <p class="text-sm text-gray-500 mb-2">
+                Portal Guru / Dashboard
+            </p>
+
+            <h2 class="text-3xl font-extrabold text-pplg">
+                Dashboard Guru
+            </h2>
+
+            <p class="text-gray-500 mt-2">
+                Selamat datang di panel pengelolaan pembelajaran SMK Al-Madani Garut.
+            </p>
+
+        </div>
+
+
+        <!-- ================================= -->
+        <!-- RINGKASAN DASHBOARD -->
+        <!-- ================================= -->
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
+
+            <!-- TOTAL ABSENSI -->
+
+            <div class="card-dashboard bg-white p-6 rounded-2xl shadow-sm border-l-4 border-pplg">
+
+                <div class="flex justify-between items-center">
+
+                    <div>
+                        <p class="text-gray-500 text-sm font-semibold">
+                            Total Absensi
+                        </p>
+
+                        <h3 id="totalAbsensi" class="text-3xl font-extrabold text-pplg mt-2">
+                            0
+                        </h3>
+                    </div>
+
+                    <div class="w-14 h-14 rounded-xl bg-blue-100 flex items-center justify-center text-2xl">
+                        📋
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- TOTAL KUIS -->
+
+            <div class="card-dashboard bg-white p-6 rounded-2xl shadow-sm border-l-4 border-green-400">
+
+                <div class="flex justify-between items-center">
+
+                    <div>
+                        <p class="text-gray-500 text-sm font-semibold">
+                            Total Kuis
+                        </p>
+
+                        <h3 id="totalKuis" class="text-3xl font-extrabold text-pplg mt-2">
+                            1
+                        </h3>
+
+                        <p class="text-xs text-gray-400 mt-1">
+                            Kuis melalui Quizizz
+                        </p>
+                    </div>
+
+                    <div class="w-14 h-14 rounded-xl bg-green-100 flex items-center justify-center text-2xl">
+                        📝
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================================= -->
+        <!-- KUIS ONLINE WAYGROUND -->
+        <!-- ================================= -->
+
+        <section class="bg-white p-6 md:p-8 rounded-2xl shadow-sm mb-8 border-t-4 border-mplb card-dashboard">
+
+            <div class="flex items-center gap-3 mb-6">
+
+                <div class="w-11 h-11 rounded-xl bg-red-100 flex items-center justify-center text-xl">
+                    📝
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-bold text-pplg">
+                        Pengelolaan Kuis Online
+                    </h3>
+
+                    <p class="text-sm text-gray-500">
+                        Kelola dan pantau kuis pembelajaran melalui Wayground.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- KARTU KUIS -->
+
+            <div class="bg-gray-50 rounded-2xl p-6 md:p-10 text-center border border-gray-100">
+
+                <div class="w-20 h-20 mx-auto rounded-full bg-blue-100 flex items-center justify-center text-4xl mb-5">
+                    🎯
+                </div>
+
+                <h4 class="text-2xl font-extrabold text-pplg mb-3">
+                    Kuis Pembelajaran Online
+                </h4>
+
+                <p class="text-sm text-gray-500 max-w-xl mx-auto leading-relaxed mb-6">
+                    Silakan klik tombol di bawah untuk membuka
+                    halaman pengelolaan kuis yang telah dibuat.
+                    Guru dapat mengakses aktivitas kuis melalui
+                    akun Wayground.
+                </p>
+
+
+                <!-- INFORMASI KUIS -->
+
+                <div class="bg-white rounded-xl p-5 max-w-md mx-auto mb-6 text-left">
+
+                    <div class="flex items-center gap-3 mb-4">
+
+                        <span class="text-2xl">📚</span>
+
+                        <div>
+                            <p class="text-xs text-gray-400">
+                                PLATFORM
+                            </p>
+
+                            <p class="font-bold text-pplg">
+                                Quizizz / Wayground
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="flex items-center gap-3">
+
+                        <span class="text-2xl">👨‍🏫</span>
+
+                        <div>
+                            <p class="text-xs text-gray-400">
+                                AKSES
+                            </p>
+
+                            <p class="font-bold text-pplg">
+                                Halaman Guru / Admin Kuis
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- TOMBOL BUKA KUIS GURU -->
+
+                <a
+                    href="https://wayground.com/activity/admin/quiz/6b0677c85fe2cbedf7e10558"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center justify-center gap-3 bg-pplg hover:bg-blue-900 text-white px-8 py-4 rounded-xl font-bold transition shadow-md hover:shadow-lg">
+
+                    <span class="text-xl">🚀</span>
+
+                    BUKA PENGELOLAAN KUIS
+
+                </a>
+
+
+                <p class="text-xs text-gray-400 mt-5">
+                    Halaman pengelolaan kuis akan terbuka di tab baru.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================================= -->
+        <!-- REKAP ABSENSI -->
+        <!-- ================================= -->
+
+        <section class="bg-white p-6 md:p-8 rounded-2xl shadow-sm card-dashboard">
+
+            <div class="flex flex-wrap justify-between items-center gap-3 mb-6">
+
+                <div class="flex items-center gap-3">
+
+                    <div class="w-11 h-11 rounded-xl bg-green-100 flex items-center justify-center text-xl">
+                        📊
+                    </div>
+
+                    <div>
+                        <h3 class="text-xl font-bold text-pplg">
+                            Rekapitulasi Absensi Siswa
+                        </h3>
+
+                        <p class="text-sm text-gray-500">
+                            Data kehadiran siswa yang telah tersimpan.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- TABEL ABSENSI -->
+
+            <div class="overflow-x-auto">
+
+                <table class="w-full text-left border-collapse">
+
+                    <thead>
+
+                        <tr class="bg-pplg text-white text-sm">
+
+                            <th class="p-4 rounded-tl-lg">
+                                No.
+                            </th>
+
+                            <th class="p-4">
+                                Nama Siswa
+                            </th>
+
+                            <th class="p-4">
+                                Jurusan
+                            </th>
+
+                            <th class="p-4">
+                                Status
+                            </th>
+
+                            <th class="p-4 rounded-tr-lg">
+                                Waktu
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="tableAbsen">
+
+                        <tr>
+                            <td colspan="5" class="p-6 text-center text-gray-400">
+                                Memuat data absensi...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================================= -->
+        <!-- FOOTER -->
+        <!-- ================================= -->
+
+        <footer class="text-center text-sm text-gray-400 py-8">
+
+            © 2026 SMK Al-Madani Garut.
+            Portal Guru.
+
+        </footer>
+
+    </main>
+
+
+    <!-- ================================= -->
+    <!-- JAVASCRIPT -->
+    <!-- ================================= -->
+
+    <script src="db.js"></script>
+
+    <script>
+
+        // ==================================
+        // CEK AKSES GURU
+        // ==================================
+
+        const currentUser = checkAccess('guru');
+
+
+        // ==================================
+        // TAMPILKAN DATA ABSENSI
+        // ==================================
+
+        function loadAbsensi() {
+
+            const listAbsen = getDatabase('DB_ABSENSI');
+
+            const tbody = document.getElementById('tableAbsen');
+
+            const totalAbsensi = document.getElementById('totalAbsensi');
+
+            tbody.innerHTML = '';
+
+            totalAbsensi.innerText = listAbsen.length;
+
+
+            if (listAbsen.length === 0) {
+
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="5" class="p-8 text-center text-gray-400">
+                            Belum ada data absensi siswa.
+                        </td>
+                    </tr>
+                `;
+
+                return;
+
+            }
+
+
+            listAbsen.forEach((a, index) => {
+
+                const row = document.createElement('tr');
+
+                row.className = 'text-sm hover:bg-gray-50';
+
+                const values = [
+                    index + 1,
+                    a.nama || '-',
+                    a.jurusan || '-',
+                    a.status || '-',
+                    a.waktu || '-'
+                ];
+
+                values.forEach((value, i) => {
+
+                    const cell = document.createElement('td');
+
+                    cell.className = 'p-4 border-b';
+
+                    if (i === 1) {
+                        cell.classList.add('font-bold', 'text-gray-700');
+                    }
+
+                    if (i === 4) {
+                        cell.classList.add('text-gray-500', 'text-xs');
+                    }
+
+                    if (i === 3) {
+
+                        const status = document.createElement('span');
+
+                        status.className =
+                            'px-3 py-1 rounded-full text-xs font-bold';
+
+                        if (value === 'Hadir') {
+                            status.classList.add(
+                                'bg-green-100',
+                                'text-green-800'
+                            );
+                        } else if (value === 'Izin') {
+                            status.classList.add(
+                                'bg-yellow-100',
+                                'text-yellow-800'
+                            );
+                        } else if (value === 'Sakit') {
+                            status.classList.add(
+                                'bg-red-100',
+                                'text-red-700'
+                            );
+                        }
+
+                        status.textContent = value;
+
+                        cell.appendChild(status);
+
+                    } else {
+
+                        cell.textContent = value;
+
+                    }
+
+                    row.appendChild(cell);
+
+                });
+
+                tbody.appendChild(row);
+
+            });
+
+        }
+
+
+        // ==================================
+        // TOTAL KUIS
+        // ==================================
+
+        function updateTotalKuis() {
+
+            // Kuis dikelola melalui Wayground
+
+            document.getElementById('totalKuis').innerText = '1';
+
+        }
+
+
+        // ==================================
+        // JALANKAN DASHBOARD
+        // ==================================
+
+        if (currentUser) {
+
+            loadAbsensi();
+
+            updateTotalKuis();
+
+        }
+
+    </script>
+
+</body>
+</html>

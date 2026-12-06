@@ -1,0 +1,662 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0B1F3A">
+
+    <title>SMK Al-Madani Garut | Beranda</title>
+
+    <!-- TAILWIND CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- KONFIGURASI WARNA -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#0B1F3A',
+                        primary: '#2563EB',
+                        cyan: '#22D3EE',
+                        perhotelan: '#D0EFB5',
+                        mplb: '#EB7878',
+                        pplg: '#2F3E75'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-slate-50 text-slate-800">
+
+<!-- =====================================
+     NAVBAR
+===================================== -->
+
+<header class="sticky top-0 z-50 bg-[#0B1F3A] text-white shadow-xl border-b border-blue-400/20">
+
+    <div class="max-w-7xl mx-auto px-5">
+
+        <div class="flex justify-between items-center h-20">
+
+            <!-- IDENTITAS SEKOLAH -->
+            <a href="index.html" class="flex items-center gap-3">
+
+                <div class="w-12 h-12 rounded-xl bg-cyan-400 flex items-center justify-center text-[#0B1F3A] font-black text-xl shadow-lg">
+                    AM
+                </div>
+
+                <div>
+                    <h1 class="font-extrabold text-base md:text-lg tracking-wide">
+                        SMK AL-MADANI GARUT
+                    </h1>
+                    <p class="text-[10px] md:text-xs text-cyan-300 tracking-[0.2em]">
+                        VOCATIONAL SCHOOL
+                    </p>
+                </div>
+
+            </a>
+
+            <!-- NAVBAR DESKTOP -->
+            <nav class="hidden lg:flex items-center gap-1 text-sm font-semibold">
+
+                <a href="index.html" class="px-4 py-3 rounded-xl bg-blue-600 text-white">
+                    Beranda
+                </a>
+
+                <a href="sejarah.html" class="px-4 py-3 rounded-xl text-blue-100 hover:bg-blue-700 transition">
+                    Sejarah
+                </a>
+
+                <a href="denah.html" class="px-4 py-3 rounded-xl text-blue-100 hover:bg-blue-700 transition">
+                    Denah
+                </a>
+
+                <a href="fasilitas.html" class="px-4 py-3 rounded-xl text-blue-100 hover:bg-blue-700 transition">
+                    Fasilitas
+                </a>
+
+                <a href="modul.html" class="px-4 py-3 rounded-xl text-blue-100 hover:bg-blue-700 transition">
+                    Modul
+                </a>
+
+                <a href="pembuat.html" class="px-4 py-3 rounded-xl text-blue-100 hover:bg-blue-700 transition">
+                    Pembuat
+                </a>
+
+                <a href="login.html" class="ml-2 px-5 py-3 rounded-xl bg-cyan-400 text-[#0B1F3A] hover:bg-white transition font-bold">
+                    Login
+                </a>
+
+            </nav>
+
+            <!-- TOMBOL MOBILE -->
+            <button
+                onclick="document.getElementById('mobileMenu').classList.toggle('hidden')"
+                class="lg:hidden bg-blue-700 hover:bg-blue-600 p-3 rounded-xl"
+                aria-label="Buka menu">
+
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+
+            </button>
+
+        </div>
+
+        <!-- MENU MOBILE -->
+        <div id="mobileMenu" class="hidden lg:hidden pb-5 space-y-2">
+
+            <a href="index.html" class="block px-4 py-3 rounded-xl bg-blue-600">
+                Beranda
+            </a>
+
+            <a href="sejarah.html" class="block px-4 py-3 rounded-xl hover:bg-blue-700">
+                Sejarah
+            </a>
+
+            <a href="denah.html" class="block px-4 py-3 rounded-xl hover:bg-blue-700">
+                Denah
+            </a>
+
+            <a href="fasilitas.html" class="block px-4 py-3 rounded-xl hover:bg-blue-700">
+                Fasilitas
+            </a>
+
+            <a href="modul.html" class="block px-4 py-3 rounded-xl hover:bg-blue-700">
+                Modul Pembelajaran
+            </a>
+
+            <a href="pembuat.html" class="block px-4 py-3 rounded-xl hover:bg-blue-700">
+                Pembuat
+            </a>
+
+            <a href="login.html" class="block px-4 py-3 rounded-xl bg-cyan-400 text-[#0B1F3A] font-bold">
+                Login
+            </a>
+
+        </div>
+
+    </div>
+</header>
+
+
+<main>
+
+<!-- =====================================
+     HERO SECTION
+===================================== -->
+
+<section class="relative overflow-hidden bg-gradient-to-br from-[#08172E] via-[#123B75] to-[#075985] text-white">
+
+    <!-- ORNAMEN -->
+    <div class="absolute -top-32 -right-20 w-96 h-96 rounded-full border border-cyan-300/20"></div>
+    <div class="absolute -top-20 -right-10 w-72 h-72 rounded-full border border-cyan-300/20"></div>
+    <div class="absolute -bottom-40 -left-20 w-96 h-96 rounded-full bg-blue-500/10 blur-3xl"></div>
+
+    <div class="relative max-w-7xl mx-auto px-6 py-24 md:py-32">
+
+        <div class="max-w-4xl mx-auto text-center">
+
+            <div class="inline-flex items-center gap-3 bg-white/10 border border-white/20 rounded-full px-5 py-2 mb-8">
+
+                <span class="w-2 h-2 bg-cyan-400 rounded-full"></span>
+
+                <span class="text-cyan-200 text-xs md:text-sm font-semibold tracking-widest uppercase">
+                    Selamat Datang di SMK Al-Madani Garut
+                </span>
+
+            </div>
+
+            <h2 class="text-4xl sm:text-5xl md:text-7xl font-black leading-tight mb-7">
+
+                Membangun Generasi
+
+                <span class="block text-cyan-300 mt-2">
+                    Unggul & Berteknologi
+                </span>
+
+            </h2>
+
+            <p class="text-blue-100 text-base md:text-lg leading-relaxed max-w-2xl mx-auto mb-10">
+                Pusat pendidikan kejuruan yang berkomitmen membentuk
+                generasi kompeten, mandiri, kreatif, dan berakhlak mulia
+                untuk menghadapi tantangan masa depan.
+            </p>
+
+            <!-- TOMBOL HERO -->
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+
+                <a
+                    href="login.html"
+                    class="bg-cyan-400 text-[#0B1F3A] font-bold px-8 py-4 rounded-xl shadow-xl hover:bg-white hover:-translate-y-1 transition duration-300">
+
+                    Masuk Portal Siswa / Guru / TU
+                    <span class="ml-2">→</span>
+
+                </a>
+
+                <a
+                    href="https://virtualtoursmkalmadanigarut.web.app/virtual-tour/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="border border-white/40 bg-white/10 backdrop-blur-sm text-white font-semibold px-8 py-4 rounded-xl hover:bg-white hover:text-[#0B1F3A] transition duration-300">
+
+                    Jelajahi Tour Virtual
+                    <span class="ml-2">↗</span>
+
+                </a>
+
+            </div>
+
+            <div class="mt-16 flex justify-center items-center gap-3 text-xs text-blue-200 tracking-widest uppercase">
+                <span class="w-10 h-px bg-cyan-400"></span>
+                Pendidikan • Karakter • Masa Depan
+                <span class="w-10 h-px bg-cyan-400"></span>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- =====================================
+     VISI DAN MISI
+===================================== -->
+
+<section class="py-20 px-6 bg-slate-50">
+
+    <div class="max-w-6xl mx-auto">
+
+        <div class="text-center mb-14">
+
+            <span class="text-sm font-bold tracking-[0.25em] uppercase text-blue-600">
+                Profil Sekolah
+            </span>
+
+            <h2 class="text-3xl md:text-4xl font-black text-[#0B1F3A] mt-3">
+                Visi & Misi
+            </h2>
+
+            <div class="w-20 h-1.5 bg-cyan-400 mx-auto mt-5 rounded-full"></div>
+
+            <p class="text-slate-500 mt-5 max-w-xl mx-auto">
+                Komitmen sekolah dalam menciptakan lulusan yang
+                berkualitas dan siap menghadapi perkembangan zaman.
+            </p>
+
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-7">
+
+            <!-- VISI -->
+            <div class="bg-white p-8 md:p-10 rounded-3xl border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300">
+
+                <div class="flex items-center gap-4 mb-7">
+
+                    <div class="w-14 h-14 rounded-2xl bg-blue-50 flex items-center justify-center text-3xl">
+                        🎯
+                    </div>
+
+                    <div>
+                        <p class="text-xs text-slate-400 font-bold tracking-widest uppercase">
+                            Arah Pendidikan
+                        </p>
+
+                        <h3 class="text-2xl font-black text-[#0B1F3A]">
+                            Visi
+                        </h3>
+                    </div>
+
+                </div>
+
+                <div class="border-l-4 border-cyan-400 pl-5">
+
+                    <p class="text-slate-700 leading-relaxed text-lg font-semibold">
+                        Terwujud lulusan yang berkompeten, mandiri,
+                        dan berakhlak mulia pada tahun 2028.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- MISI -->
+            <div class="bg-white p-8 md:p-10 rounded-3xl border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300">
+
+                <div class="flex items-center gap-4 mb-7">
+
+                    <div class="w-14 h-14 rounded-2xl bg-cyan-50 flex items-center justify-center text-3xl">
+                        📋
+                    </div>
+
+                    <div>
+                        <p class="text-xs text-slate-400 font-bold tracking-widest uppercase">
+                            Langkah Strategis
+                        </p>
+
+                        <h3 class="text-2xl font-black text-[#0B1F3A]">
+                            Misi
+                        </h3>
+                    </div>
+
+                </div>
+
+                <div class="space-y-5 text-slate-600 text-sm leading-relaxed">
+
+                    <div class="flex gap-4">
+                        <span class="text-blue-600 font-black">01.</span>
+                        <p>Mengembangkan kemampuan yang dimiliki sehingga mampu berkompetisi secara lokal maupun global.</p>
+                    </div>
+
+                    <div class="flex gap-4">
+                        <span class="text-blue-600 font-black">02.</span>
+                        <p>Mengembangkan penyelenggaraan pendidikan yang lebih kreatif dan inovatif.</p>
+                    </div>
+
+                    <div class="flex gap-4">
+                        <span class="text-blue-600 font-black">03.</span>
+                        <p>Membangun kepribadian yang sesuai dengan nilai-nilai moral, keimanan, dan ketakwaan kepada Allah SWT.</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- =====================================
+     PROGRAM KEAHLIAN
+===================================== -->
+
+<section class="py-20 px-6 bg-white">
+
+    <div class="max-w-6xl mx-auto">
+
+        <div class="text-center mb-14">
+
+            <span class="text-sm font-bold tracking-[0.25em] uppercase text-blue-600">
+                Bidang Pendidikan
+            </span>
+
+            <h2 class="text-3xl md:text-4xl font-black text-[#0B1F3A] mt-3">
+                Program Keahlian
+            </h2>
+
+            <div class="w-20 h-1.5 bg-cyan-400 mx-auto mt-5 rounded-full"></div>
+
+            <p class="text-slate-500 mt-5 max-w-xl mx-auto">
+                Tiga program keahlian yang dirancang untuk membekali
+                peserta didik dengan keterampilan profesional.
+            </p>
+
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-7">
+
+            <!-- PERHOTELAN -->
+            <div class="group bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl hover:-translate-y-2 transition duration-300">
+
+                <div class="h-2 bg-green-400"></div>
+
+                <div class="p-8">
+
+                    <div class="w-16 h-16 rounded-2xl bg-green-50 flex items-center justify-center text-4xl mb-6 group-hover:scale-110 transition">
+                        🏨
+                    </div>
+
+                    <span class="text-xs font-bold tracking-widest uppercase text-green-600">
+                        Hospitality
+                    </span>
+
+                    <h3 class="text-2xl font-black text-[#0B1F3A] mt-3 mb-4">
+                        Perhotelan
+                    </h3>
+
+                    <p class="text-slate-500 text-sm leading-relaxed">
+                        Menyiapkan tenaga kerja profesional di bidang
+                        pelayanan akomodasi dan manajemen perhotelan.
+                    </p>
+
+                    <div class="w-12 h-1 bg-green-400 mt-7 rounded-full group-hover:w-full transition-all duration-500"></div>
+
+                </div>
+            </div>
+
+
+            <!-- MPLB -->
+            <div class="group bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl hover:-translate-y-2 transition duration-300">
+
+                <div class="h-2 bg-rose-400"></div>
+
+                <div class="p-8">
+
+                    <div class="w-16 h-16 rounded-2xl bg-rose-50 flex items-center justify-center text-4xl mb-6 group-hover:scale-110 transition">
+                        💼
+                    </div>
+
+                    <span class="text-xs font-bold tracking-widest uppercase text-rose-500">
+                        Management
+                    </span>
+
+                    <h3 class="text-2xl font-black text-[#0B1F3A] mt-3 mb-4">
+                        MPLB
+                    </h3>
+
+                    <p class="text-slate-500 text-sm leading-relaxed">
+                        Manajemen Perkantoran dan Layanan Bisnis.
+                        Mencetak tenaga administrasi perkantoran modern.
+                    </p>
+
+                    <div class="w-12 h-1 bg-rose-400 mt-7 rounded-full group-hover:w-full transition-all duration-500"></div>
+
+                </div>
+            </div>
+
+
+            <!-- PPLG -->
+            <div class="group bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl hover:-translate-y-2 transition duration-300">
+
+                <div class="h-2 bg-blue-600"></div>
+
+                <div class="p-8">
+
+                    <div class="w-16 h-16 rounded-2xl bg-blue-50 flex items-center justify-center text-4xl mb-6 group-hover:scale-110 transition">
+                        💻
+                    </div>
+
+                    <span class="text-xs font-bold tracking-widest uppercase text-blue-600">
+                        IT Software
+                    </span>
+
+                    <h3 class="text-2xl font-black text-[#0B1F3A] mt-3 mb-4">
+                        PPLG
+                    </h3>
+
+                    <p class="text-slate-500 text-sm leading-relaxed">
+                        Pengembangan Perangkat Lunak dan Gim.
+                        Fokus pada rekayasa perangkat lunak dan aplikasi.
+                    </p>
+
+                    <div class="w-12 h-1 bg-blue-600 mt-7 rounded-full group-hover:w-full transition-all duration-500"></div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- =====================================
+     PROGRAM KEUNGGULAN
+===================================== -->
+
+<section class="py-20 px-6 bg-slate-50">
+
+    <div class="max-w-6xl mx-auto">
+
+        <div class="text-center mb-14">
+
+            <span class="text-sm font-bold tracking-[0.25em] uppercase text-blue-600">
+                Pengembangan Peserta Didik
+            </span>
+
+            <h2 class="text-3xl md:text-4xl font-black text-[#0B1F3A] mt-3">
+                Program Keunggulan
+            </h2>
+
+            <div class="w-20 h-1.5 bg-cyan-400 mx-auto mt-5 rounded-full"></div>
+
+            <p class="text-slate-500 mt-5 max-w-xl mx-auto">
+                Program unggulan sekolah dalam mengembangkan potensi,
+                keterampilan, dan karakter peserta didik.
+            </p>
+
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+            <!-- TEACHING FACTORY -->
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 flex items-start gap-5 hover:shadow-xl hover:border-blue-300 transition">
+                <div class="w-14 h-14 shrink-0 rounded-2xl bg-blue-50 flex items-center justify-center text-3xl">🏭</div>
+                <div>
+                    <h3 class="font-black text-[#0B1F3A] text-lg mb-2">Teaching Factory</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">Program sekolah yang bermitra dengan dunia usaha dan industri.</p>
+                </div>
+            </div>
+
+            <!-- KERJA SAMA -->
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 flex items-start gap-5 hover:shadow-xl hover:border-blue-300 transition">
+                <div class="w-14 h-14 shrink-0 rounded-2xl bg-blue-50 flex items-center justify-center text-3xl">🤝</div>
+                <div>
+                    <h3 class="font-black text-[#0B1F3A] text-lg mb-2">Kerja Sama</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">Program kerja sama dengan dunia usaha dan perguruan tinggi.</p>
+                </div>
+            </div>
+
+            <!-- BEASISWA -->
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 flex items-start gap-5 hover:shadow-xl hover:border-blue-300 transition">
+                <div class="w-14 h-14 shrink-0 rounded-2xl bg-blue-50 flex items-center justify-center text-3xl">🏆</div>
+                <div>
+                    <h3 class="font-black text-[#0B1F3A] text-lg mb-2">Beasiswa Prestasi</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">Program beasiswa bagi peserta didik berprestasi.</p>
+                </div>
+            </div>
+
+            <!-- MAGANG -->
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 flex items-start gap-5 hover:shadow-xl hover:border-blue-300 transition">
+                <div class="w-14 h-14 shrink-0 rounded-2xl bg-blue-50 flex items-center justify-center text-3xl">💼</div>
+                <div>
+                    <h3 class="font-black text-[#0B1F3A] text-lg mb-2">Program Magang</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">Program magang atau casual di perusahaan.</p>
+                </div>
+            </div>
+
+            <!-- KUNJUNGAN INDUSTRI -->
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 flex items-start gap-5 hover:shadow-xl hover:border-blue-300 transition">
+                <div class="w-14 h-14 shrink-0 rounded-2xl bg-blue-50 flex items-center justify-center text-3xl">🚌</div>
+                <div>
+                    <h3 class="font-black text-[#0B1F3A] text-lg mb-2">Kunjungan Industri</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">Kunjungan industri ke luar kota dan perguruan tinggi.</p>
+                </div>
+            </div>
+
+            <!-- KEPESANTRENAN -->
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 flex items-start gap-5 hover:shadow-xl hover:border-blue-300 transition">
+                <div class="w-14 h-14 shrink-0 rounded-2xl bg-blue-50 flex items-center justify-center text-3xl">🌱</div>
+                <div>
+                    <h3 class="font-black text-[#0B1F3A] text-lg mb-2">Kepesantrenan</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">Program kepesantrenan dan pembentukan budi pekerti.</p>
+                </div>
+            </div>
+
+            <!-- MACA -->
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 flex items-start gap-5 hover:shadow-xl hover:border-blue-300 transition">
+                <div class="w-14 h-14 shrink-0 rounded-2xl bg-blue-50 flex items-center justify-center text-3xl">🎨</div>
+                <div>
+                    <h3 class="font-black text-[#0B1F3A] text-lg mb-2">Madani Creative Art (MACA)</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">Program pengembangan produk dan kreativitas peserta didik.</p>
+                </div>
+            </div>
+
+            <!-- EDUTAINMENT -->
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 flex items-start gap-5 hover:shadow-xl hover:border-blue-300 transition">
+                <div class="w-14 h-14 shrink-0 rounded-2xl bg-blue-50 flex items-center justify-center text-3xl">🎓</div>
+                <div>
+                    <h3 class="font-black text-[#0B1F3A] text-lg mb-2">Edutainment</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">Kegiatan wisuda edukasi ke luar kota maupun dalam kota.</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- =====================================
+     TOUR VIRTUAL
+===================================== -->
+
+<section class="relative overflow-hidden bg-gradient-to-r from-[#0B1F3A] to-blue-800 py-20 px-6">
+
+    <div class="absolute -right-20 -top-20 w-72 h-72 rounded-full bg-cyan-400/10 blur-3xl"></div>
+
+    <div class="relative max-w-5xl mx-auto text-center">
+
+        <div class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white/10 border border-white/20 text-cyan-300 text-xs font-bold tracking-widest uppercase">
+            <span>🌐</span>
+            Jelajahi Lingkungan Sekolah
+        </div>
+
+        <h2 class="text-3xl md:text-5xl font-black text-white mt-7 mb-5">
+            Kenali SMK Al-Madani
+            <span class="block text-cyan-300 mt-2">Lebih Dekat!</span>
+        </h2>
+
+        <p class="text-blue-100 max-w-2xl mx-auto leading-relaxed mb-9">
+            Kunjungi lingkungan sekolah secara virtual dan temukan
+            berbagai fasilitas serta ruang belajar yang tersedia
+            di SMK Al-Madani Garut.
+        </p>
+
+        <a
+            href="https://virtualtoursmkalmadanigarut.web.app/virtual-tour/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-3 bg-cyan-400 text-[#0B1F3A] font-black px-9 py-4 rounded-xl shadow-xl hover:bg-white hover:-translate-y-1 transition duration-300">
+
+            Mulai Tour Virtual
+            <span class="text-xl">↗</span>
+
+        </a>
+
+    </div>
+</section>
+
+</main>
+
+
+<!-- =====================================
+     FOOTER
+===================================== -->
+
+<footer class="bg-[#061326] text-white py-10 px-6">
+
+    <div class="max-w-6xl mx-auto">
+
+        <div class="grid md:grid-cols-2 gap-8 items-center">
+
+            <div class="flex items-center gap-4">
+
+                <div class="w-14 h-14 rounded-xl bg-cyan-400 flex items-center justify-center text-[#0B1F3A] font-black text-xl">
+                    AM
+                </div>
+
+                <div>
+                    <h3 class="font-black tracking-wide">
+                        SMK AL-MADANI GARUT
+                    </h3>
+
+                    <p class="text-slate-400 text-xs mt-1">
+                        Pendidikan • Karakter • Masa Depan
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="md:text-right text-sm text-slate-400 leading-relaxed">
+                Mewujudkan generasi yang kompeten, mandiri,
+                kreatif, dan berakhlak mulia.
+            </div>
+
+        </div>
+
+        <div class="border-t border-white/10 mt-8 pt-6 text-center text-xs text-slate-500">
+            © SMK Al-Madani Garut. Seluruh hak cipta dilindungi.
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- =====================================
+     JAVASCRIPT WEBSITE
+===================================== -->
+
+<script src="db.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
