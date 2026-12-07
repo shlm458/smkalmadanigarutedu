@@ -1,0 +1,452 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0B1F3A">
+
+    <title>Evaluasi Website | SMK Al-Madani Garut</title>
+
+    <!-- TAILWIND CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- LUCIDE ICON -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+</head>
+
+<body class="bg-slate-50 text-slate-800">
+
+<!-- ========================================== -->
+<!-- NAVBAR -->
+<!-- ========================================== -->
+
+
+<header class="sticky top-0 z-50 bg-[#0B1F3A] text-white shadow-xl border-b border-blue-400/20">
+
+    <div class="max-w-7xl mx-auto px-5">
+
+        <div class="flex justify-between items-center h-20">
+
+            <!-- IDENTITAS SEKOLAH -->
+            <a href="index.html" class="flex items-center gap-3">
+
+                <div class="w-12 h-12 rounded-xl bg-cyan-400 flex items-center justify-center text-[#0B1F3A] font-black text-xl shadow-lg">
+                    AM
+                </div>
+
+                <div>
+                    <h1 class="font-extrabold text-base md:text-lg tracking-wide">
+                        SMK AL-MADANI GARUT
+                    </h1>
+                    <p class="text-[10px] md:text-xs text-cyan-300 tracking-[0.2em]">
+                        VOCATIONAL SCHOOL
+                    </p>
+                </div>
+
+            </a>
+
+            <!-- NAVBAR DESKTOP -->
+            <nav class="hidden lg:flex items-center gap-1 text-sm font-semibold">
+
+                <a href="index.html" class="px-4 py-3 rounded-xl text-blue-100 hover:bg-blue-700 transition">
+                    Beranda
+                </a>
+
+                <a href="sejarah.html" class="px-4 py-3 rounded-xl text-blue-100 hover:bg-blue-700 transition">
+                    Sejarah
+                </a>
+
+                <a href="denah.html" class="px-4 py-3 rounded-xl text-blue-100 hover:bg-blue-700 transition">
+                    Denah
+                </a>
+
+                <a href="fasilitas.html" class="px-4 py-3 rounded-xl text-blue-100 hover:bg-blue-700 transition">
+                    Fasilitas
+                </a>
+
+                <a href="modul.html" class="px-4 py-3 rounded-xl text-blue-100 hover:bg-blue-700 transition">
+                    Modul
+                </a>
+
+                <a href="pembuat.html" class="px-4 py-3 rounded-xl text-blue-100 hover:bg-blue-700 transition">
+                    Pembuat
+                </a>
+
+                <!-- HALAMAN AKTIF -->
+                <a href="evaluasi.html" class="px-4 py-3 rounded-xl bg-blue-600 text-white">
+                    Evaluasi
+                </a>
+
+                <a href="login.html" class="ml-2 px-5 py-3 rounded-xl bg-cyan-400 text-[#0B1F3A] hover:bg-white transition font-bold">
+                    Login
+                </a>
+
+            </nav>
+
+            <!-- TOMBOL MOBILE -->
+            <button
+                onclick="document.getElementById('mobileMenu').classList.toggle('hidden')"
+                class="lg:hidden bg-blue-700 hover:bg-blue-600 p-3 rounded-xl"
+                aria-label="Buka menu">
+
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+
+            </button>
+
+        </div>
+
+        <!-- MENU MOBILE -->
+        <div id="mobileMenu" class="hidden lg:hidden pb-5 space-y-2">
+
+            <a href="index.html" class="block px-4 py-3 rounded-xl hover:bg-blue-700">
+                Beranda
+            </a>
+
+            <a href="sejarah.html" class="block px-4 py-3 rounded-xl hover:bg-blue-700">
+                Sejarah
+            </a>
+
+            <a href="denah.html" class="block px-4 py-3 rounded-xl hover:bg-blue-700">
+                Denah
+            </a>
+
+            <a href="fasilitas.html" class="block px-4 py-3 rounded-xl hover:bg-blue-700">
+                Fasilitas
+            </a>
+
+            <a href="modul.html" class="block px-4 py-3 rounded-xl hover:bg-blue-700">
+                Modul Pembelajaran
+            </a>
+
+            <a href="pembuat.html" class="block px-4 py-3 rounded-xl hover:bg-blue-700">
+                Pembuat
+            </a>
+
+            <!-- HALAMAN AKTIF -->
+            <a href="evaluasi.html" class="block px-4 py-3 rounded-xl bg-blue-600 text-white">
+                Evaluasi
+            </a>
+
+            <a href="login.html" class="block px-4 py-3 rounded-xl bg-cyan-400 text-[#0B1F3A] font-bold">
+                Login
+            </a>
+
+        </div>
+
+    </div>
+</header>
+
+
+
+<!-- ========================================== -->
+<!-- HEADER EVALUASI -->
+<!-- ========================================== -->
+
+<section class="relative overflow-hidden bg-[#0B1F3A] py-16 md:py-20">
+
+    <!-- DEKORASI -->
+    <div class="absolute -top-24 -right-24 w-80 h-80 bg-blue-500/20 rounded-full blur-3xl"></div>
+
+    <div class="absolute -bottom-24 -left-24 w-80 h-80 bg-cyan-400/10 rounded-full blur-3xl"></div>
+
+    <div class="relative max-w-6xl mx-auto px-5 text-center">
+
+        <div class="w-16 h-16 mx-auto mb-6 rounded-2xl bg-blue-500/20 border border-blue-400/30 flex items-center justify-center text-cyan-300">
+            <i data-lucide="message-square-text" class="w-9 h-9"></i>
+        </div>
+
+        <h2 class="text-3xl md:text-5xl lg:text-6xl font-extrabold text-white leading-tight mb-6">
+
+            Masukan & Evaluasi
+
+            <span class="block text-cyan-400 mt-2">
+                Website SMK Al-Madani Garut
+            </span>
+
+        </h2>
+
+        <div class="flex items-center justify-center gap-3 mb-6">
+
+            <div class="w-14 h-1 rounded-full bg-blue-400"></div>
+
+            <div class="w-3 h-3 rotate-45 bg-cyan-400"></div>
+
+            <div class="w-14 h-1 rounded-full bg-blue-400"></div>
+
+        </div>
+
+        <p class="max-w-2xl mx-auto text-blue-100/80 text-sm md:text-lg leading-relaxed">
+
+            Sampaikan kritik, saran, dan penilaian Anda untuk membantu
+            meningkatkan kualitas serta kenyamanan penggunaan website
+            SMK Al-Madani Garut.
+
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ========================================== -->
+<!-- KONTEN EVALUASI -->
+<!-- ========================================== -->
+
+<section class="max-w-6xl mx-auto px-5 py-12 md:py-16">
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <!-- SIDEBAR -->
+        <div class="lg:col-span-4">
+
+            <!-- KARTU INFORMASI -->
+            <div class="bg-white rounded-3xl p-7 shadow-lg shadow-blue-900/5 border border-slate-100">
+
+                <div class="w-16 h-16 flex items-center justify-center rounded-2xl bg-blue-50 text-blue-700 mb-6">
+
+                    <i data-lucide="clipboard-check" class="w-9 h-9"></i>
+
+                </div>
+
+                <span class="text-xs font-bold uppercase tracking-widest text-blue-600">
+                    Penilaian Pengunjung
+                </span>
+
+                <h3 class="text-2xl font-extrabold text-slate-800 mt-3 mb-4">
+                    Evaluasi Website
+                </h3>
+
+                <p class="text-slate-500 text-sm leading-7">
+
+                    Halaman ini disediakan sebagai sarana bagi pengunjung
+                    untuk memberikan penilaian terhadap website
+                    SMK Al-Madani Garut.
+
+                </p>
+
+                <div class="h-px bg-slate-100 my-6"></div>
+
+                <!-- MANFAAT -->
+                <div class="space-y-5">
+
+                    <div class="flex items-center gap-3">
+
+                        <div class="w-10 h-10 rounded-xl bg-cyan-50 flex items-center justify-center text-cyan-700">
+
+                            <i data-lucide="message-circle" class="w-5 h-5"></i>
+
+                        </div>
+
+                        <div>
+                            <p class="text-sm font-bold text-slate-800">
+                                Kritik dan Saran
+                            </p>
+
+                            <p class="text-xs text-slate-500">
+                                Sampaikan pendapat Anda
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="flex items-center gap-3">
+
+                        <div class="w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center text-blue-700">
+
+                            <i data-lucide="star" class="w-5 h-5"></i>
+
+                        </div>
+
+                        <div>
+                            <p class="text-sm font-bold text-slate-800">
+                                Penilaian Website
+                            </p>
+
+                            <p class="text-xs text-slate-500">
+                                Berikan evaluasi penggunaan
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="flex items-center gap-3">
+
+                        <div class="w-10 h-10 rounded-xl bg-indigo-50 flex items-center justify-center text-indigo-700">
+
+                            <i data-lucide="trending-up" class="w-5 h-5"></i>
+
+                        </div>
+
+                        <div>
+                            <p class="text-sm font-bold text-slate-800">
+                                Pengembangan Website
+                            </p>
+
+                            <p class="text-xs text-slate-500">
+                                Membantu peningkatan kualitas
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- KARTU MOTIVASI -->
+            <div class="mt-6 rounded-3xl p-7 bg-gradient-to-br from-blue-700 to-[#0B1F3A] text-white shadow-xl">
+
+                <i data-lucide="lightbulb" class="w-9 h-9 text-cyan-300 mb-5"></i>
+
+                <h3 class="text-xl font-bold mb-3">
+                    Pendapat Anda Berarti
+                </h3>
+
+                <p class="text-sm text-blue-100 leading-7">
+
+                    Setiap masukan menjadi langkah penting untuk
+                    menciptakan website yang lebih informatif,
+                    menarik, dan mudah digunakan.
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- FORM EVALUASI -->
+        <div class="lg:col-span-8">
+
+            <div class="bg-white rounded-3xl shadow-lg shadow-blue-900/5 border border-slate-100 overflow-hidden">
+
+                <!-- GARIS DEKORASI -->
+                <div class="h-1.5 bg-gradient-to-r from-blue-700 via-cyan-500 to-blue-300"></div>
+
+                <div class="p-6 md:p-8">
+
+                    <!-- JUDUL FORM -->
+                    <div class="flex items-center gap-3 mb-6">
+
+                        <div class="w-11 h-11 rounded-xl bg-blue-50 flex items-center justify-center text-blue-700">
+
+                            <i data-lucide="file-text" class="w-5 h-5"></i>
+
+                        </div>
+
+                        <div>
+                            <h3 class="text-lg md:text-xl font-bold text-slate-800">
+                                Formulir Masukan & Evaluasi
+                            </h3>
+
+                            <p class="text-xs md:text-sm text-slate-400">
+                                SMK Al-Madani Garut
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <p class="text-sm text-slate-500 leading-7 mb-6">
+
+                        Silakan isi formulir berikut dengan memberikan
+                        penilaian dan masukan secara jujur sesuai
+                        pengalaman Anda saat mengakses website.
+
+                    </p>
+                    <!-- TOMBOL BUKA FORM -->
+                    <div class="mt-6 rounded-2xl border border-blue-100 bg-gradient-to-br from-blue-50 to-cyan-50/60 p-8 text-center">
+
+                        <p class="text-sm text-slate-600 mb-5">
+                            Klik tombol berikut untuk langsung membuka dan mengisi Google Form Evaluasi Website.
+                        </p>
+
+                        <a href="https://forms.gle/4z3dy8EnRuUiG2RG8"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="inline-flex items-center justify-center gap-3 rounded-xl bg-[#0B1F3A] px-7 py-4 font-bold text-white shadow-lg transition duration-300 hover:-translate-y-1 hover:bg-blue-700 hover:shadow-xl">
+
+                            <i data-lucide="external-link" class="w-5 h-5 text-cyan-400"></i>
+
+                            Buka Google Form
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- PENUTUP -->
+    <div class="mt-12 text-center">
+
+        <div class="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-white border border-slate-200 shadow-sm">
+
+            <i data-lucide="graduation-cap" class="w-5 h-5 text-blue-600"></i>
+
+            <p class="text-xs md:text-sm font-medium text-slate-500">
+
+                SMK Al-Madani Garut
+
+                <span class="text-blue-600 mx-1">•</span>
+
+                Pendidikan untuk Masa Depan
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ========================================== -->
+<!-- FOOTER WEBSITE -->
+<!-- ========================================== -->
+
+<footer class="bg-[#0B1F3A] text-blue-100 py-7 text-center">
+
+    <p class="text-sm">
+
+        &copy; <span id="tahun"></span> SMK Al-Madani Garut.
+
+        Seluruh hak cipta dilindungi.
+
+    </p>
+
+    <p class="text-xs text-cyan-300 mt-2">
+        VOCATIONAL SCHOOL
+    </p>
+
+</footer>
+
+
+<!-- ========================================== -->
+<!-- JAVASCRIPT -->
+<!-- ========================================== -->
+
+<script>
+
+    // AKTIFKAN IKON LUCIDE
+    lucide.createIcons();
+
+    // TAHUN OTOMATIS
+    document.getElementById("tahun").textContent =
+        new Date().getFullYear();
+
+</script>
+
+</body>
+</html>
