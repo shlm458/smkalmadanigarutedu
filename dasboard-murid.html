@@ -11,6 +11,9 @@
     <!-- TAILWIND CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
 
+    <!-- QR CODE SCANNER -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
+
     <script>
         tailwind.config = {
             theme: {
@@ -229,54 +232,125 @@
 
         <section class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border-t-4 border-perhotelan mb-8 card-dashboard">
 
-            <div class="flex items-center gap-3 mb-6">
+            <div class="flex flex-wrap justify-between items-center gap-3 mb-6">
 
-                <div class="w-11 h-11 rounded-xl bg-green-100 flex items-center justify-center text-xl">
-                    📋
+                <div class="flex items-center gap-3">
+
+                    <div class="w-11 h-11 rounded-xl bg-green-100 flex items-center justify-center text-xl">
+                        📋
+                    </div>
+
+                    <div>
+
+                        <h3 class="text-xl font-bold text-pplg">
+                            Presensi / Absensi Harian
+                        </h3>
+
+                        <p class="text-sm text-gray-500">
+                            Scan QR Barcode dari guru untuk langsung tercatat <strong>Hadir</strong>. Jika tidak scan, status otomatis <strong>Alpa</strong>.
+                        </p>
+
+                    </div>
+
                 </div>
 
-                <div>
+                <span id="todayAbsenBadge" class="bg-red-100 text-red-700 px-3 py-1 rounded-full text-xs font-bold">
+                    Alpa (Belum Scan)
+                </span>
 
-                    <h3 class="text-xl font-bold text-pplg">
-                        Presensi / Absensi Harian
-                    </h3>
+            </div>
 
-                    <p class="text-sm text-gray-500">
-                        Pilih status kehadiran Anda.
+            <!-- STATUS ABSENSI HARI INI -->
+            <div id="todayAbsenBanner" class="bg-red-50 border border-red-200 rounded-xl p-4 mb-6">
+                <p class="text-sm font-bold text-red-700" id="todayAbsenTitle">
+                    ⏳ Status Hari Ini: Alpa (Belum Scan QR)
+                </p>
+                <p class="text-xs text-red-600 mt-1" id="todayAbsenDetail">
+                    Silakan scan QR Barcode dari guru agar status langsung berubah menjadi Hadir.
+                </p>
+            </div>
+
+            <!-- SCAN QR BARCODE -->
+            <div class="bg-blue-50/70 border border-blue-100 p-5 md:p-6 rounded-2xl mb-6">
+
+                <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
+
+                    <div>
+                        <h4 class="text-base font-extrabold text-pplg">
+                            📷 Scan QR Barcode Absensi
+                        </h4>
+                        <p class="text-xs text-gray-500 mt-1">
+                            Arahkan kamera ke QR Code yang ditampilkan guru di kelas.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2">
+
+                        <button type="button" id="btnStartScan" onclick="startQrScanner()"
+                            class="bg-pplg hover:bg-blue-900 text-white font-bold px-4 py-2.5 rounded-xl text-sm transition shadow-sm">
+                            📷 Buka Kamera Scan QR
+                        </button>
+
+                        <button type="button" id="btnStopScan" onclick="stopQrScanner()"
+                            class="hidden bg-mplb hover:opacity-90 text-white font-bold px-4 py-2.5 rounded-xl text-sm transition">
+                            ⏹ Tutup Kamera
+                        </button>
+
+                        <label for="qrImageInput"
+                            class="cursor-pointer bg-white hover:bg-gray-100 text-pplg border border-gray-300 font-bold px-4 py-2.5 rounded-xl text-sm transition inline-flex items-center gap-1.5">
+                            🖼️ Upload Gambar QR
+                            <input type="file" id="qrImageInput" accept="image/*" class="hidden" onchange="handleQrImageUpload(event)">
+                        </label>
+
+                    </div>
+
+                </div>
+
+                <!-- AREA KAMERA QR -->
+                <div id="qrReaderWrapper" class="hidden mb-4">
+                    <div class="max-w-sm mx-auto bg-black rounded-2xl overflow-hidden shadow-md border-2 border-pplg">
+                        <div id="qrReader" class="w-full"></div>
+                    </div>
+                    <p class="text-center text-xs text-gray-500 mt-2">
+                        Posisikan QR Barcode di dalam kotak kamera hingga terbaca otomatis.
                     </p>
-
                 </div>
+
+                <div id="qrFileReader" class="hidden"></div>
+
+                <!-- INPUT KODE MANUAL CADANGAN -->
+                <div class="bg-white p-4 rounded-xl border border-blue-100">
+                    <label for="manualQrInput" class="block text-xs font-bold text-gray-600 mb-2">
+                        Atau masukkan Kode / Link QR dari guru (jika kamera bermasalah):
+                    </label>
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <input type="text" id="manualQrInput"
+                            placeholder="Tempel kode atau link QR (contoh: ALM2....)"
+                            class="flex-1 px-4 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-pplg">
+                        <button type="button" onclick="submitManualQrCode()"
+                            class="bg-perhotelan hover:bg-green-300 text-green-900 font-bold px-5 py-2.5 rounded-xl text-sm transition">
+                            ✓ Absen Pakai Kode
+                        </button>
+                    </div>
+                </div>
+
+                <p id="qrScanMsg" class="text-sm font-bold mt-3"></p>
 
             </div>
 
 
-            <div class="bg-gray-50 p-5 rounded-xl mb-5">
+            <!-- ATURAN PRESENSI -->
+            <div class="bg-gray-50 p-5 rounded-xl border border-gray-200 mb-4">
 
-                <p class="text-sm text-gray-600 mb-4">
-                    Silakan pilih salah satu status kehadiran:
+                <p class="text-sm font-bold text-pplg mb-2">
+                    ℹ️ Ketentuan Absensi Siswa:
                 </p>
 
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-
-                    <button
-                        onclick="submitAbsensi('Hadir')"
-                        class="bg-perhotelan hover:bg-green-300 text-green-900 font-bold px-6 py-3 rounded-xl transition">
-                        ✓ Hadir
-                    </button>
-
-                    <button
-                        onclick="submitAbsensi('Izin')"
-                        class="bg-yellow-200 hover:bg-yellow-300 text-yellow-900 font-bold px-6 py-3 rounded-xl transition">
-                        Izin
-                    </button>
-
-                    <button
-                        onclick="submitAbsensi('Sakit')"
-                        class="bg-mplb hover:opacity-90 text-white font-bold px-6 py-3 rounded-xl transition">
-                        Sakit
-                    </button>
-
-                </div>
+                <ul class="text-xs text-gray-600 space-y-1.5 leading-relaxed">
+                    <li>• Scan QR Barcode dari guru untuk langsung tercatat <strong>Hadir</strong>.</li>
+                    <li>• Murid yang tidak melakukan scan QR akan otomatis tercatat <strong>Alpa</strong>.</li>
+                    <li>• Jika berhalangan <strong>Sakit</strong> atau <strong>Izin</strong>, hanya <strong>Guru</strong> yang dapat mengubah status absensi Anda.</li>
+                </ul>
 
             </div>
 
@@ -415,6 +489,13 @@
     <script>
 
         // ==================================
+        // SIMPAN TOKEN QR JIKA BELUM LOGIN
+        // ==================================
+
+        capturePendingQrFromUrl();
+
+
+        // ==================================
         // CEK AKSES MURID
         // ==================================
 
@@ -436,79 +517,312 @@
             // TOTAL KUIS QUIZIZZ
             document.getElementById('totalKuis').innerText = '1';
 
+            renderTodayAbsensiStatus();
+
+            const pendingQr = consumePendingQrToken();
+            if (pendingQr) {
+                processQrAbsensi(pendingQr);
+            }
+
         }
 
 
         // ==================================
-        // FUNGSI ABSENSI
+        // STATUS ABSENSI HARI INI
         // ==================================
 
-        function submitAbsensi(status) {
+        function renderTodayAbsensiStatus() {
+
+            if (!currentUser) return;
+
+            const existing = getTodayStudentAbsensi(currentUser.email);
+            const banner = document.getElementById('todayAbsenBanner');
+            const badge = document.getElementById('todayAbsenBadge');
+            const title = document.getElementById('todayAbsenTitle');
+            const detail = document.getElementById('todayAbsenDetail');
+
+            banner.classList.remove(
+                'bg-green-50', 'border-green-200',
+                'bg-red-50', 'border-red-200',
+                'bg-orange-50', 'border-orange-200',
+                'bg-yellow-50', 'border-yellow-200'
+            );
+
+            if (!existing || existing.autoAlpa === true) {
+                badge.className = 'bg-red-100 text-red-700 px-3 py-1 rounded-full text-xs font-bold';
+                badge.textContent = 'Alpa (Belum Scan)';
+
+                banner.classList.add('bg-red-50', 'border-red-200');
+                title.className = 'text-sm font-bold text-red-700';
+                detail.className = 'text-xs text-red-600 mt-1';
+                title.textContent = '⏳ Status Hari Ini: Alpa (Belum Scan QR)';
+                detail.textContent = 'Silakan scan QR Barcode dari guru sekarang agar status langsung tercatat Hadir.';
+                return;
+            }
+
+            const metodeLabel = existing.metode || 'Scan QR';
+            const sesiInfo = existing.sesi && existing.sesi !== '-'
+                ? ` | Sesi: ${existing.sesi}`
+                : '';
+
+            if (existing.status === 'Hadir') {
+                badge.className = 'bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-bold';
+                badge.textContent = '✓ Hadir';
+
+                banner.classList.add('bg-green-50', 'border-green-200');
+                title.className = 'text-sm font-bold text-green-800';
+                detail.className = 'text-xs text-green-700 mt-1';
+                title.textContent = `✓ HADIR — Absensi Anda sudah tercatat (${metodeLabel})`;
+                detail.textContent = `Waktu: ${existing.waktu || '-'}${sesiInfo}`;
+            } else if (existing.status === 'Sakit') {
+                badge.className = 'bg-orange-100 text-orange-800 px-3 py-1 rounded-full text-xs font-bold';
+                badge.textContent = 'Sakit';
+
+                banner.classList.add('bg-orange-50', 'border-orange-200');
+                title.className = 'text-sm font-bold text-orange-800';
+                detail.className = 'text-xs text-orange-700 mt-1';
+                title.textContent = `Status Hari Ini: Sakit (${metodeLabel})`;
+                detail.textContent = `Ditetapkan oleh Guru | Waktu: ${existing.waktu || '-'}${sesiInfo}`;
+            } else if (existing.status === 'Izin') {
+                badge.className = 'bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-xs font-bold';
+                badge.textContent = 'Izin';
+
+                banner.classList.add('bg-yellow-50', 'border-yellow-200');
+                title.className = 'text-sm font-bold text-yellow-800';
+                detail.className = 'text-xs text-yellow-700 mt-1';
+                title.textContent = `Status Hari Ini: Izin (${metodeLabel})`;
+                detail.textContent = `Ditetapkan oleh Guru | Waktu: ${existing.waktu || '-'}${sesiInfo}`;
+            } else {
+                badge.className = 'bg-red-100 text-red-700 px-3 py-1 rounded-full text-xs font-bold';
+                badge.textContent = 'Alpa';
+
+                banner.classList.add('bg-red-50', 'border-red-200');
+                title.className = 'text-sm font-bold text-red-700';
+                detail.className = 'text-xs text-red-600 mt-1';
+                title.textContent = `✕ Status Hari Ini: Alpa (${metodeLabel})`;
+                detail.textContent = `Waktu: ${existing.waktu || '-'}${sesiInfo}`;
+            }
+
+        }
+
+
+        // ==================================
+        // FUNGSI SCAN QR ABSENSI
+        // ==================================
+
+        let html5QrScanner = null;
+        let isScannerRunning = false;
+
+        function setQrScanMessage(message, isError = false) {
+
+            const el = document.getElementById('qrScanMsg');
+            el.className = isError
+                ? 'text-sm font-bold mt-3 text-red-600'
+                : 'text-sm font-bold mt-3 text-green-700';
+            el.textContent = message;
+
+        }
+
+        function processQrAbsensi(rawText) {
 
             if (!currentUser) {
-
                 alert("Silakan login terlebih dahulu!");
-
                 return;
-
             }
 
-            const listAbsen = getDatabase('DB_ABSENSI');
+            const verification = parseAndVerifyQrAbsen(rawText, currentUser);
 
+            if (!verification.valid) {
+                setQrScanMessage(`✕ ${verification.message}`, true);
+                alert(verification.message);
+                return;
+            }
 
-            // CEK ABSENSI HARI INI
-
-            const today = new Date().toLocaleDateString('id-ID');
-
-            const alreadyAbsent = listAbsen.some(a => {
-
-                return a.email === currentUser.email &&
-                    a.tanggal === today;
-
+            const result = recordStudentAbsensi(currentUser, 'Hadir', {
+                metode: 'Scan QR',
+                sesi: verification.data.sesi
             });
 
-
-            if (alreadyAbsent) {
-
-                alert("Anda sudah mengisi absensi hari ini!");
-
+            if (!result.ok) {
+                setQrScanMessage(`✕ ${result.message}`, true);
+                alert(result.message);
                 return;
-
             }
 
+            renderTodayAbsensiStatus();
+            document.getElementById('manualQrInput').value = '';
 
-            // SIMPAN ABSENSI
+            const successText =
+                `✓ Scan QR berhasil! Status Hadir tercatat (${verification.data.sesi}).`;
+            setQrScanMessage(successText, false);
+            document.getElementById('absenMsg').innerText = successText;
+            alert("Scan QR berhasil! Presensi Hadir Anda sudah tersimpan.");
 
-            const newAbsen = {
+        }
 
-                nama: currentUser.name,
+        async function startQrScanner() {
 
-                email: currentUser.email,
+            if (isScannerRunning) return;
 
-                jurusan: currentUser.jurusan,
+            if (!currentUser) {
+                alert("Silakan login terlebih dahulu!");
+                return;
+            }
 
-                status: status,
+            const existingToday = getTodayStudentAbsensi(currentUser.email);
+            if (existingToday && (!existingToday.autoAlpa || existingToday.editedByGuru)) {
+                setQrScanMessage(`Status absensi hari ini sudah tercatat: ${existingToday.status}.`, false);
+                alert(`Status absensi hari ini sudah tercatat: ${existingToday.status}.`);
+                return;
+            }
 
-                tanggal: today,
+            if (typeof Html5Qrcode === 'undefined') {
+                setQrScanMessage(
+                    "Library kamera QR belum termuat. Periksa koneksi internet atau gunakan Kode Sesi manual.",
+                    true
+                );
+                return;
+            }
 
-                waktu: new Date().toLocaleString('id-ID')
+            const wrapper = document.getElementById('qrReaderWrapper');
+            const btnStart = document.getElementById('btnStartScan');
+            const btnStop = document.getElementById('btnStopScan');
 
-            };
+            wrapper.classList.remove('hidden');
+            btnStart.classList.add('hidden');
+            btnStop.classList.remove('hidden');
+            setQrScanMessage("Membuka kamera...", false);
 
+            try {
 
-            listAbsen.push(newAbsen);
+                html5QrScanner = new Html5Qrcode("qrReader");
+                const config = {
+                    fps: 10,
+                    aspectRatio: 1.0,
+                    qrbox: (viewfinderWidth, viewfinderHeight) => {
+                        const size = Math.max(180, Math.floor(Math.min(viewfinderWidth, viewfinderHeight) * 0.72));
+                        return { width: size, height: size };
+                    }
+                };
 
+                const onSuccess = async decodedText => {
+                    await stopQrScanner();
+                    processQrAbsensi(decodedText);
+                };
 
-            if (saveDatabase('DB_ABSENSI', listAbsen)) {
+                try {
+                    await html5QrScanner.start(
+                        { facingMode: "environment" },
+                        config,
+                        onSuccess,
+                        () => {}
+                    );
+                } catch (envError) {
+                    const cameras = await Html5Qrcode.getCameras();
+                    if (!cameras || cameras.length === 0) {
+                        throw envError;
+                    }
+                    await html5QrScanner.start(
+                        cameras[0].id,
+                        config,
+                        onSuccess,
+                        () => {}
+                    );
+                }
 
-                document.getElementById('absenMsg').innerText =
-                    `✓ Berhasil! Anda mengisi presensi: ${status}`;
+                isScannerRunning = true;
+                setQrScanMessage("Kamera aktif. Arahkan ke QR Barcode dari guru.", false);
 
-                alert("Presensi berhasil disimpan!");
+            } catch (error) {
+
+                await stopQrScanner();
+                setQrScanMessage(
+                    "Kamera tidak dapat diakses. Izinkan akses kamera di browser atau gunakan Upload Gambar QR / Kode Sesi.",
+                    true
+                );
 
             }
 
         }
+
+        async function stopQrScanner() {
+
+            const wrapper = document.getElementById('qrReaderWrapper');
+            const btnStart = document.getElementById('btnStartScan');
+            const btnStop = document.getElementById('btnStopScan');
+
+            if (html5QrScanner) {
+                try {
+                    if (isScannerRunning) {
+                        await html5QrScanner.stop();
+                    }
+                    await html5QrScanner.clear();
+                } catch (error) {
+                    console.warn("Gagal menghentikan scanner:", error);
+                }
+                html5QrScanner = null;
+            }
+
+            isScannerRunning = false;
+            wrapper.classList.add('hidden');
+            btnStart.classList.remove('hidden');
+            btnStop.classList.add('hidden');
+
+        }
+
+        async function handleQrImageUpload(event) {
+
+            const file = event.target.files && event.target.files[0];
+            event.target.value = '';
+            if (!file) return;
+
+            if (typeof Html5Qrcode === 'undefined') {
+                setQrScanMessage(
+                    "Library scanner gambar QR tidak termuat. Gunakan Kode Sesi manual.",
+                    true
+                );
+                return;
+            }
+
+            try {
+                setQrScanMessage("Membaca QR dari gambar...", false);
+                const fileScanner = new Html5Qrcode("qrFileReader");
+                const decodedText = await fileScanner.scanFile(file, false);
+                await fileScanner.clear();
+                processQrAbsensi(decodedText);
+            } catch (error) {
+                setQrScanMessage(
+                    "QR Barcode tidak terbaca pada gambar tersebut. Pastikan gambar jelas.",
+                    true
+                );
+            }
+
+        }
+
+        function submitManualQrCode() {
+
+            const code = document.getElementById('manualQrInput').value.trim();
+
+            if (!code) {
+                setQrScanMessage("Masukkan kode sesi QR terlebih dahulu.", true);
+                return;
+            }
+
+            processQrAbsensi(code);
+
+        }
+
+        window.addEventListener('storage', event => {
+            if (event.key === DB_KEYS.ABSENSI) {
+                renderTodayAbsensiStatus();
+            }
+        });
+
+        window.addEventListener('beforeunload', () => {
+            if (isScannerRunning) {
+                stopQrScanner();
+            }
+        });
 
     </script>
 

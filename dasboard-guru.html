@@ -11,6 +11,9 @@
     <!-- TAILWIND CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
 
+    <!-- QR CODE GENERATOR -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
     <script>
         tailwind.config = {
             theme: {
@@ -116,7 +119,32 @@
         <!-- RINGKASAN DASHBOARD -->
         <!-- ================================= -->
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-8">
+
+            <!-- TOTAL MURID -->
+
+            <div class="card-dashboard bg-white p-6 rounded-2xl shadow-sm border-l-4 border-perhotelan">
+
+                <div class="flex justify-between items-center">
+
+                    <div>
+                        <p class="text-gray-500 text-sm font-semibold">
+                            Total Murid
+                        </p>
+
+                        <h3 id="totalMurid" class="text-3xl font-extrabold text-pplg mt-2">
+                            0
+                        </h3>
+                    </div>
+
+                    <div class="w-14 h-14 rounded-xl bg-green-100 flex items-center justify-center text-2xl">
+                        🎓
+                    </div>
+
+                </div>
+
+            </div>
+
 
             <!-- TOTAL ABSENSI -->
 
@@ -283,6 +311,302 @@
 
 
         <!-- ================================= -->
+        <!-- QR BARCODE ABSENSI MURID -->
+        <!-- ================================= -->
+
+        <section class="bg-white p-6 md:p-8 rounded-2xl shadow-sm mb-8 border-t-4 border-pplg card-dashboard">
+
+            <div class="flex flex-wrap justify-between items-center gap-3 mb-6">
+
+                <div class="flex items-center gap-3">
+
+                    <div class="w-11 h-11 rounded-xl bg-blue-100 flex items-center justify-center text-xl">
+                        📱
+                    </div>
+
+                    <div>
+                        <h3 class="text-xl font-bold text-pplg">
+                            QR Barcode Absensi Murid
+                        </h3>
+
+                        <p class="text-sm text-gray-500">
+                            Tampilkan QR Code ini agar murid dapat melakukan scan untuk mengisi absensi hadir.
+                        </p>
+                    </div>
+
+                </div>
+
+                <span id="qrStatusBadge" class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-bold">
+                    ● Sesi Aktif
+                </span>
+
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+                <!-- PENGATURAN SESI QR -->
+                <div class="lg:col-span-7 bg-gray-50 p-5 rounded-2xl border border-gray-100 space-y-4">
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+                        <div>
+                            <label for="qrJurusan" class="block text-xs font-bold text-gray-600 mb-2">
+                                Target Jurusan
+                            </label>
+                            <select id="qrJurusan"
+                                class="w-full px-4 py-2.5 rounded-xl border border-gray-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-pplg">
+                                <option value="ALL">Semua Jurusan</option>
+                                <option value="PPLG">PPLG</option>
+                                <option value="MPLB">MPLB</option>
+                                <option value="Perhotelan">Perhotelan</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="qrValidity" class="block text-xs font-bold text-gray-600 mb-2">
+                                Masa Berlaku QR
+                            </label>
+                            <select id="qrValidity"
+                                class="w-full px-4 py-2.5 rounded-xl border border-gray-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-pplg">
+                                <option value="0">Hari Ini (Sampai 23:59)</option>
+                                <option value="15">15 Menit</option>
+                                <option value="30">30 Menit</option>
+                                <option value="60">60 Menit</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+                        <div>
+                            <label for="qrSesi" class="block text-xs font-bold text-gray-600 mb-2">
+                                Nama Sesi / Mata Pelajaran
+                            </label>
+                            <input type="text" id="qrSesi" value="Koding &amp; Kecerdasan Artifisial" maxlength="40"
+                                placeholder="Contoh: Koding & Kecerdasan Artifisial"
+                                class="w-full px-4 py-2.5 rounded-xl border border-gray-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-pplg">
+                        </div>
+
+                        <div>
+                            <label for="qrMode" class="block text-xs font-bold text-gray-600 mb-2">
+                                Mode Isi QR
+                            </label>
+                            <select id="qrMode" onchange="generateAttendanceQr()"
+                                class="w-full px-4 py-2.5 rounded-xl border border-gray-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-pplg">
+                                <option value="url">Link Website (Kamera HP / Online)</option>
+                                <option value="token">Kode Langsung (Anti-404 / Scan di Web)</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div>
+                        <label for="qrBaseUrl" class="block text-xs font-bold text-gray-600 mb-2">
+                            Alamat Website (untuk Mode Link Website)
+                        </label>
+                        <input type="url" id="qrBaseUrl"
+                            placeholder="https://shlm458.github.io/smkalmadanigarutedu/"
+                            class="w-full px-4 py-2.5 rounded-xl border border-gray-300 bg-white text-xs font-mono focus:outline-none focus:ring-2 focus:ring-pplg">
+                        <p class="text-[11px] text-gray-400 mt-1">
+                            Otomatis mengikuti URL web saat di-hosting. Jika dibuka lokal (<code>file://</code>) dan GitHub Pages belum aktif, gunakan Mode <strong>Kode Langsung</strong> + scan di <code>absen.html</code>, atau jalankan Live Server.
+                        </p>
+                    </div>
+
+                    <div id="qrLocalWarning" class="hidden bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-900 leading-relaxed">
+                        <strong>⚠️ Info Akses Lokal:</strong> Anda sedang membuka file langsung dari komputer (<code>file://</code>). Alamat <code>shlm458.github.io/smkalmadanigarutedu</code> akan <strong>404 Not Found</strong> sebelum di-push dan GitHub Pages diaktifkan. Gunakan tombol <strong>🧪 Uji Halaman Absen</strong> atau Mode <strong>Kode Langsung</strong> untuk scan langsung tanpa 404.
+                    </div>
+
+                    <div class="flex flex-wrap gap-3 pt-1">
+
+                        <button type="button" onclick="generateAttendanceQr()"
+                            class="bg-pplg hover:bg-blue-900 text-white px-5 py-2.5 rounded-xl text-sm font-bold transition shadow-sm">
+                            🔄 Buat / Perbarui QR
+                        </button>
+
+                        <button type="button" onclick="downloadQrCode()"
+                            class="bg-perhotelan hover:bg-green-300 text-green-900 px-5 py-2.5 rounded-xl text-sm font-bold transition">
+                            ⬇️ Unduh QR (PNG)
+                        </button>
+
+                        <button type="button" onclick="copyQrCode()"
+                            class="bg-white hover:bg-gray-100 text-pplg border border-gray-300 px-5 py-2.5 rounded-xl text-sm font-bold transition">
+                            📋 Salin Kode Sesi
+                        </button>
+
+                        <a id="qrLocalTestLink" href="absen.html" target="_blank"
+                            class="bg-blue-100 hover:bg-blue-200 text-pplg px-5 py-2.5 rounded-xl text-sm font-bold transition inline-flex items-center">
+                            🧪 Uji Halaman Absen
+                        </a>
+
+                    </div>
+
+                    <!-- DETAIL KODE SESI -->
+                    <div class="bg-white p-4 rounded-xl border border-gray-200 space-y-2">
+
+                        <div class="flex flex-wrap justify-between gap-2 text-xs text-gray-500">
+                            <span>Sesi: <strong id="qrInfoSesi" class="text-pplg">-</strong></span>
+                            <span>Jurusan: <strong id="qrInfoJurusan" class="text-pplg">-</strong></span>
+                            <span>Berlaku: <strong id="qrInfoExpiry" class="text-pplg">-</strong></span>
+                        </div>
+
+                        <div>
+                            <p class="text-[11px] text-gray-400 mb-1">
+                                Kode Sesi Manual (cadangan jika murid tidak dapat memakai kamera):
+                            </p>
+                            <code id="qrTokenText"
+                                class="block w-full bg-gray-100 text-gray-700 text-xs px-3 py-2 rounded-lg break-all select-all font-mono">
+                                -
+                            </code>
+                        </div>
+
+                        <p id="qrActionMsg" class="text-xs font-bold text-green-700"></p>
+
+                    </div>
+
+                </div>
+
+                <!-- PREVIEW QR CODE -->
+                <div class="lg:col-span-5 flex flex-col items-center justify-center bg-gradient-to-br from-blue-50 to-green-50 p-6 rounded-2xl border border-blue-100 text-center">
+
+                    <p class="text-xs font-extrabold tracking-widest text-pplg uppercase mb-3">
+                        SCAN UNTUK ABSEN HADIR
+                    </p>
+
+                    <div id="qrCodeBox"
+                        class="bg-white p-5 rounded-2xl shadow-md border border-gray-200 flex items-center justify-center min-w-[280px] min-h-[280px]">
+                    </div>
+
+                    <p class="text-xs text-gray-500 mt-4 max-w-xs leading-relaxed">
+                        Murid scan QR ini untuk langsung tercatat <strong>Hadir</strong>.
+                        Murid yang tidak scan otomatis tercatat <strong>Alpa</strong>.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================================= -->
+        <!-- TAMBAH & KELOLA DATA MURID -->
+        <!-- ================================= -->
+
+        <section class="bg-white p-6 md:p-8 rounded-2xl shadow-sm mb-8 border-t-4 border-perhotelan card-dashboard">
+
+            <div class="flex flex-wrap justify-between items-center gap-3 mb-6">
+
+                <div class="flex items-center gap-3">
+
+                    <div class="w-11 h-11 rounded-xl bg-green-100 flex items-center justify-center text-xl">
+                        👩‍🎓
+                    </div>
+
+                    <div>
+                        <h3 class="text-xl font-bold text-pplg">
+                            Tambah &amp; Kelola Data Murid
+                        </h3>
+
+                        <p class="text-sm text-gray-500">
+                            Tambahkan data siswa agar otomatis masuk ke daftar absensi harian dan akun portal murid.
+                        </p>
+                    </div>
+
+                </div>
+
+                <span id="studentCountBadge" class="bg-blue-100 text-pplg px-3 py-1 rounded-full text-xs font-bold">
+                    0 Murid Terdaftar
+                </span>
+
+            </div>
+
+            <form id="addStudentForm" class="bg-gray-50 p-5 rounded-2xl border border-gray-100 mb-6 space-y-4">
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+
+                    <div>
+                        <label for="newStudentName" class="block text-xs font-bold text-gray-600 mb-2">
+                            Nama Lengkap Murid *
+                        </label>
+                        <input type="text" id="newStudentName" required
+                            placeholder="Contoh: Ahmad Fauzi"
+                            class="w-full px-4 py-2.5 rounded-xl border border-gray-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-pplg">
+                    </div>
+
+                    <div>
+                        <label for="newStudentJurusan" class="block text-xs font-bold text-gray-600 mb-2">
+                            Jurusan *
+                        </label>
+                        <select id="newStudentJurusan" required
+                            class="w-full px-4 py-2.5 rounded-xl border border-gray-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-pplg">
+                            <option value="PPLG">PPLG</option>
+                            <option value="MPLB">MPLB</option>
+                            <option value="Perhotelan">Perhotelan</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="newStudentEmail" class="block text-xs font-bold text-gray-600 mb-2">
+                            Email (opsional)
+                        </label>
+                        <input type="email" id="newStudentEmail"
+                            placeholder="Otomatis jika dikosongkan"
+                            class="w-full px-4 py-2.5 rounded-xl border border-gray-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-pplg">
+                    </div>
+
+                    <div>
+                        <label for="newStudentPass" class="block text-xs font-bold text-gray-600 mb-2">
+                            Password (opsional)
+                        </label>
+                        <input type="text" id="newStudentPass"
+                            placeholder="Default: 1234"
+                            class="w-full px-4 py-2.5 rounded-xl border border-gray-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-pplg">
+                    </div>
+
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3">
+                    <button type="submit"
+                        class="bg-pplg hover:bg-blue-900 text-white px-6 py-2.5 rounded-xl text-sm font-bold transition shadow-sm">
+                        + Tambah Data Murid
+                    </button>
+
+                    <p id="studentFormMsg" class="text-xs font-bold"></p>
+                </div>
+
+            </form>
+
+            <div class="overflow-x-auto">
+
+                <table class="w-full text-left border-collapse">
+
+                    <thead>
+                        <tr class="bg-pplg text-white text-sm">
+                            <th class="p-3.5 rounded-tl-lg">No.</th>
+                            <th class="p-3.5">Nama Murid</th>
+                            <th class="p-3.5">Jurusan</th>
+                            <th class="p-3.5">Email Akun</th>
+                            <th class="p-3.5 rounded-tr-lg">Aksi</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tableStudents">
+                        <tr>
+                            <td colspan="5" class="p-6 text-center text-gray-400">
+                                Memuat data murid...
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================================= -->
         <!-- REKAP ABSENSI -->
         <!-- ================================= -->
 
@@ -302,12 +626,33 @@
                         </h3>
 
                         <p class="text-sm text-gray-500">
-                            Data kehadiran siswa yang telah tersimpan.
+                            Murid yang scan otomatis <strong>Hadir</strong>, yang tidak scan otomatis <strong>Alpa</strong>. Hanya guru yang dapat mengubah status (Sakit / Izin / Hadir / Alpa).
                         </p>
                     </div>
 
                 </div>
 
+                <button type="button" onclick="loadAbsensi()"
+                    class="bg-pplg hover:bg-blue-900 text-white px-4 py-2 rounded-lg text-sm font-semibold transition">
+                    ↻ Refresh Data
+                </button>
+
+            </div>
+
+            <!-- RINGKASAN STATUS -->
+            <div class="flex flex-wrap gap-2 mb-5 text-xs font-bold">
+                <span class="bg-green-100 text-green-800 px-3 py-1.5 rounded-full">
+                    Hadir: <span id="countHadir">0</span>
+                </span>
+                <span class="bg-orange-100 text-orange-800 px-3 py-1.5 rounded-full">
+                    Sakit: <span id="countSakit">0</span>
+                </span>
+                <span class="bg-yellow-100 text-yellow-800 px-3 py-1.5 rounded-full">
+                    Izin: <span id="countIzin">0</span>
+                </span>
+                <span class="bg-red-100 text-red-700 px-3 py-1.5 rounded-full">
+                    Alpa: <span id="countAlpa">0</span>
+                </span>
             </div>
 
 
@@ -337,8 +682,16 @@
                                 Status
                             </th>
 
-                            <th class="p-4 rounded-tr-lg">
+                            <th class="p-4">
+                                Metode
+                            </th>
+
+                            <th class="p-4">
                                 Waktu
+                            </th>
+
+                            <th class="p-4 rounded-tr-lg">
+                                Edit Status (Guru)
                             </th>
 
                         </tr>
@@ -349,7 +702,7 @@
                     <tbody id="tableAbsen">
 
                         <tr>
-                            <td colspan="5" class="p-6 text-center text-gray-400">
+                            <td colspan="7" class="p-6 text-center text-gray-400">
                                 Memuat data absensi...
                             </td>
                         </tr>
@@ -398,7 +751,11 @@
 
         function loadAbsensi() {
 
-            const listAbsen = getDatabase('DB_ABSENSI');
+            const sesiAktif = document.getElementById('qrSesi')
+                ? document.getElementById('qrSesi').value.trim() || 'Pembelajaran'
+                : 'Pembelajaran';
+
+            const listAbsen = syncTodayStudentsAsAlpa(sesiAktif);
 
             const tbody = document.getElementById('tableAbsen');
 
@@ -408,12 +765,21 @@
 
             totalAbsensi.innerText = listAbsen.length;
 
+            document.getElementById('countHadir').textContent =
+                listAbsen.filter(a => a.status === 'Hadir').length;
+            document.getElementById('countSakit').textContent =
+                listAbsen.filter(a => a.status === 'Sakit').length;
+            document.getElementById('countIzin').textContent =
+                listAbsen.filter(a => a.status === 'Izin').length;
+            document.getElementById('countAlpa').textContent =
+                listAbsen.filter(a => a.status === 'Alpa').length;
+
 
             if (listAbsen.length === 0) {
 
                 tbody.innerHTML = `
                     <tr>
-                        <td colspan="5" class="p-8 text-center text-gray-400">
+                        <td colspan="7" class="p-8 text-center text-gray-400">
                             Belum ada data absensi siswa.
                         </td>
                     </tr>
@@ -435,6 +801,7 @@
                     a.nama || '-',
                     a.jurusan || '-',
                     a.status || '-',
+                    a.metode || 'Manual',
                     a.waktu || '-'
                 ];
 
@@ -448,7 +815,7 @@
                         cell.classList.add('font-bold', 'text-gray-700');
                     }
 
-                    if (i === 4) {
+                    if (i === 5) {
                         cell.classList.add('text-gray-500', 'text-xs');
                     }
 
@@ -471,6 +838,11 @@
                             );
                         } else if (value === 'Sakit') {
                             status.classList.add(
+                                'bg-orange-100',
+                                'text-orange-800'
+                            );
+                        } else if (value === 'Alpa') {
+                            status.classList.add(
                                 'bg-red-100',
                                 'text-red-700'
                             );
@@ -479,6 +851,33 @@
                         status.textContent = value;
 
                         cell.appendChild(status);
+
+                    } else if (i === 4) {
+
+                        const metodeBadge = document.createElement('span');
+
+                        if (value === 'Scan QR') {
+                            metodeBadge.className = 'inline-block px-3 py-1 rounded-full text-xs font-bold bg-blue-100 text-pplg';
+                            metodeBadge.textContent = '📷 Scan QR';
+                        } else if (value === 'Diedit Guru') {
+                            metodeBadge.className = 'inline-block px-3 py-1 rounded-full text-xs font-bold bg-purple-100 text-purple-800';
+                            metodeBadge.textContent = '👨‍🏫 Diedit Guru';
+                        } else if (value === 'Tidak Scan') {
+                            metodeBadge.className = 'inline-block px-3 py-1 rounded-full text-xs font-bold bg-red-50 text-red-600';
+                            metodeBadge.textContent = '⏳ Tidak Scan';
+                        } else {
+                            metodeBadge.className = 'inline-block px-3 py-1 rounded-full text-xs font-semibold bg-gray-100 text-gray-600';
+                            metodeBadge.textContent = '📝 Manual';
+                        }
+
+                        cell.appendChild(metodeBadge);
+
+                        if (a.sesi && a.sesi !== '-') {
+                            const sesiText = document.createElement('div');
+                            sesiText.className = 'text-[11px] text-gray-400 mt-1';
+                            sesiText.textContent = a.sesi;
+                            cell.appendChild(sesiText);
+                        }
 
                     } else {
 
@@ -490,11 +889,294 @@
 
                 });
 
+                const editCell = document.createElement('td');
+                editCell.className = 'p-4 border-b';
+
+                const select = document.createElement('select');
+                select.className = 'px-3 py-1.5 rounded-lg border border-gray-300 bg-white text-xs font-semibold text-pplg focus:outline-none focus:ring-2 focus:ring-pplg';
+
+                ['Hadir', 'Sakit', 'Izin', 'Alpa'].forEach(optValue => {
+                    const opt = document.createElement('option');
+                    opt.value = optValue;
+                    opt.textContent = optValue;
+                    if (a.status === optValue) {
+                        opt.selected = true;
+                    }
+                    select.appendChild(opt);
+                });
+
+                select.addEventListener('change', () => {
+                    handleGuruStatusChange(a.email, a.tanggal, select.value);
+                });
+
+                editCell.appendChild(select);
+                row.appendChild(editCell);
+
                 tbody.appendChild(row);
 
             });
 
         }
+
+        function handleGuruStatusChange(email, tanggal, newStatus) {
+
+            const sesiAktif = document.getElementById('qrSesi')
+                ? document.getElementById('qrSesi').value.trim() || '-'
+                : '-';
+
+            const res = updateAbsensiStatusByGuru(email, tanggal, newStatus, sesiAktif);
+            if (!res.ok) {
+                alert(res.message);
+            }
+
+            loadAbsensi();
+
+        }
+
+
+        // ==================================
+        // QR BARCODE ABSENSI GURU
+        // ==================================
+
+        let activeQrSession = null;
+
+        function initQrBaseUrlField() {
+
+            const input = document.getElementById('qrBaseUrl');
+            const modeSelect = document.getElementById('qrMode');
+            const localWarning = document.getElementById('qrLocalWarning');
+            const isWeb = window.location.protocol === 'http:' || window.location.protocol === 'https:';
+
+            if (!isWeb && localWarning) {
+                localWarning.classList.remove('hidden');
+                if (modeSelect && !modeSelect.dataset.initialized) {
+                    modeSelect.value = 'token';
+                    modeSelect.dataset.initialized = 'true';
+                }
+            } else if (modeSelect) {
+                modeSelect.dataset.initialized = 'true';
+            }
+
+            if (!input || input.value.trim()) return;
+
+            if (isWeb) {
+                input.value = new URL('./', window.location.href).href;
+            } else {
+                input.value = DEFAULT_PUBLIC_BASE_URL;
+            }
+
+        }
+
+        function generateAttendanceQr() {
+
+            initQrBaseUrlField();
+
+            const jurusan = document.getElementById('qrJurusan').value;
+            const sesi = document.getElementById('qrSesi').value.trim() || 'Pembelajaran';
+            const validMinutes = Number(document.getElementById('qrValidity').value) || 0;
+            const baseUrl = document.getElementById('qrBaseUrl').value.trim();
+            const mode = document.getElementById('qrMode').value;
+
+            activeQrSession = generateQrAbsenToken({
+                jurusan,
+                sesi,
+                validMinutes,
+                baseUrl,
+                mode
+            });
+
+            const container = document.getElementById('qrCodeBox');
+            container.innerHTML = '';
+
+            if (typeof QRCode !== 'undefined') {
+
+                new QRCode(container, {
+                    text: activeQrSession.qrContent,
+                    width: 240,
+                    height: 240,
+                    colorDark: '#000000',
+                    colorLight: '#ffffff',
+                    correctLevel: QRCode.CorrectLevel.L
+                });
+
+                const img = container.querySelector('img');
+                if (img) {
+                    img.style.display = 'block';
+                    img.style.margin = '0 auto';
+                }
+
+            } else {
+
+                container.innerHTML = `
+                    <div class="text-xs text-red-600 p-4 max-w-[220px]">
+                        Library QR tidak termuat (offline). Gunakan Kode Sesi Manual di samping.
+                    </div>
+                `;
+
+            }
+
+            document.getElementById('qrInfoSesi').textContent = activeQrSession.sesi;
+            document.getElementById('qrInfoJurusan').textContent =
+                activeQrSession.jurusan === 'ALL' ? 'Semua Jurusan' : activeQrSession.jurusan;
+
+            document.getElementById('qrInfoExpiry').textContent = activeQrSession.expMs > 0
+                ? new Date(activeQrSession.expMs).toLocaleTimeString('id-ID', {
+                    hour: '2-digit',
+                    minute: '2-digit'
+                })
+                : 'Hari Ini';
+
+            document.getElementById('qrTokenText').textContent = activeQrSession.token;
+            document.getElementById('qrActionMsg').textContent = '';
+
+            const localTestLink = document.getElementById('qrLocalTestLink');
+            if (localTestLink) {
+                localTestLink.href =
+                    `absen.html?qr_absen=${encodeURIComponent(activeQrSession.token)}&s=${encodeURIComponent(activeQrSession.sesi)}`;
+            }
+
+        }
+
+        function downloadQrCode() {
+
+            const container = document.getElementById('qrCodeBox');
+            const canvas = container.querySelector('canvas');
+            const img = container.querySelector('img');
+            let dataUrl = '';
+
+            if (canvas) {
+                dataUrl = canvas.toDataURL('image/png');
+            } else if (img && img.src) {
+                dataUrl = img.src;
+            }
+
+            if (!dataUrl) {
+                alert('QR Code belum tersedia untuk diunduh.');
+                return;
+            }
+
+            const link = document.createElement('a');
+            link.href = dataUrl;
+            link.download = `QR-Absensi-${activeQrSession ? activeQrSession.dateStr : 'SMK-AlMadani'}.png`;
+            link.click();
+
+        }
+
+        async function copyQrCode() {
+
+            if (!activeQrSession || !activeQrSession.token) return;
+
+            const msg = document.getElementById('qrActionMsg');
+
+            try {
+                await navigator.clipboard.writeText(activeQrSession.token);
+                msg.textContent = '✓ Kode sesi berhasil disalin.';
+            } catch (error) {
+                msg.textContent = 'Silakan salin kode sesi secara manual dari kotak di atas.';
+            }
+
+        }
+
+
+        // ==================================
+        // KELOLA DATA MURID
+        // ==================================
+
+        function loadStudents() {
+
+            const students = getAllStudents();
+            const tbody = document.getElementById('tableStudents');
+            const totalMurid = document.getElementById('totalMurid');
+            const badge = document.getElementById('studentCountBadge');
+
+            totalMurid.textContent = students.length;
+            badge.textContent = `${students.length} Murid Terdaftar`;
+            tbody.innerHTML = '';
+
+            if (students.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="5" class="p-6 text-center text-gray-400">
+                            Belum ada data murid terdaftar.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            students.forEach((student, index) => {
+
+                const row = document.createElement('tr');
+                row.className = 'text-sm hover:bg-gray-50';
+
+                const cells = [
+                    index + 1,
+                    student.name || '-',
+                    student.jurusan || '-',
+                    student.email || '-'
+                ];
+
+                cells.forEach((val, idx) => {
+                    const td = document.createElement('td');
+                    td.className = 'p-3.5 border-b';
+                    if (idx === 1) td.classList.add('font-bold', 'text-gray-700');
+                    if (idx === 3) td.classList.add('text-xs', 'text-gray-500');
+                    td.textContent = val;
+                    row.appendChild(td);
+                });
+
+                const actionTd = document.createElement('td');
+                actionTd.className = 'p-3.5 border-b';
+
+                const delBtn = document.createElement('button');
+                delBtn.type = 'button';
+                delBtn.className = 'bg-red-100 hover:bg-red-200 text-red-700 px-3 py-1.5 rounded-lg text-xs font-bold transition';
+                delBtn.textContent = 'Hapus';
+                delBtn.addEventListener('click', () => {
+                    if (!confirm(`Hapus data murid "${student.name}"?`)) return;
+                    const res = deleteStudentByGuru(student.email);
+                    if (!res.ok) {
+                        alert(res.message);
+                        return;
+                    }
+                    loadStudents();
+                    loadAbsensi();
+                });
+
+                actionTd.appendChild(delBtn);
+                row.appendChild(actionTd);
+                tbody.appendChild(row);
+
+            });
+
+        }
+
+        document.getElementById('addStudentForm').addEventListener('submit', function (event) {
+
+            event.preventDefault();
+
+            const name = document.getElementById('newStudentName').value.trim();
+            const jurusan = document.getElementById('newStudentJurusan').value;
+            const email = document.getElementById('newStudentEmail').value.trim();
+            const pass = document.getElementById('newStudentPass').value.trim();
+            const msgEl = document.getElementById('studentFormMsg');
+
+            const res = addStudentByGuru({ name, email, jurusan, pass });
+
+            if (!res.ok) {
+                msgEl.className = 'text-xs font-bold text-red-600';
+                msgEl.textContent = `✕ ${res.message}`;
+                return;
+            }
+
+            msgEl.className = 'text-xs font-bold text-green-700';
+            msgEl.textContent = `✓ Murid "${res.student.name}" berhasil ditambahkan (${res.student.email}).`;
+
+            this.reset();
+            loadStudents();
+            loadAbsensi();
+
+        });
 
 
         // ==================================
@@ -516,9 +1198,22 @@
 
         if (currentUser) {
 
+            generateAttendanceQr();
+
+            loadStudents();
+
             loadAbsensi();
 
             updateTotalKuis();
+
+            window.addEventListener('storage', event => {
+                if (event.key === DB_KEYS.ABSENSI) {
+                    loadAbsensi();
+                } else if (event.key === DB_KEYS.USERS) {
+                    loadStudents();
+                    loadAbsensi();
+                }
+            });
 
         }
 
